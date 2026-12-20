@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모니터 인치·PPI·책상 거리 시뮬레이터 | 크기·시야각 비교 계산기</title>
+<meta name="description" content="모니터 인치와 해상도별 PPI, 실제 가로·세로 크기, 레티나 최소 거리, 권장 시청 거리와 시야각(HFOV)을 실시간으로 비교·계산하는 무료 시뮬레이터. 24·27·32인치 QHD·4K·울트라와이드와 책상 점유율, Windows/macOS 배율까지 한눈에 확인하세요.">
+<meta name="keywords" content="모니터 PPI 계산기, 모니터 인치 비교, 모니터 크기 비교, 27인치 QHD 4K 차이, 모니터 시청 거리, 시야각 HFOV, 울트라와이드 크기, 윈도우 배율, 레티나 거리">
+<meta name="robots" content="index, follow">
+<meta name="author" content="모니터 계산기">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='52' height='34' rx='5' fill='%23ffffff' stroke='%232563eb' stroke-width='4'/%3E%3Crect x='14' y='18' width='20' height='18' rx='2' fill='%232563eb'/%3E%3Crect x='36' y='18' width='14' height='18' rx='2' fill='%23f97316'/%3E%3Cpath d='M22 54h20M32 44v10' stroke='%23111214' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- canonical / og:url: 기본 배포 주소는 GitHub Pages(https://kmjj5664.github.io/monitor-calc/)입니다.
+     커스텀 도메인을 연결하면 아래 두 주소와 robots.txt·sitemap.xml·각 페이지의 canonical을 새 도메인으로 바꾸세요. -->
+<link rel="canonical" href="https://kmjj5664.github.io/monitor-calc/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="모니터 계산기">
+<meta property="og:title" content="모니터 인치·PPI·책상 거리 시뮬레이터">
+<meta property="og:description" content="27인치 QHD와 4K, 실제로 얼마나 다르게 보일까? 모니터 크기·PPI·레티나 최소 거리·시야각·책상 점유율을 실시간으로 비교하는 무료 도구.">
+<meta property="og:url" content="https://kmjj5664.github.io/monitor-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="모니터 인치·PPI·책상 거리 시뮬레이터">
+<meta name="twitter:description" content="27인치 QHD와 4K, 실제로 얼마나 다르게 보일까? 모니터 크기·PPI·레티나 최소 거리·시야각·책상 점유율을 실시간으로 비교하는 무료 도구.">
+<!-- og:image: 대표 이미지(1200×630 PNG)를 준비하면 위에 <meta property="og:image" content="...">를 추가하세요. -->
+
+<!--
+  Google AdSense 연동 안내 (승인 후 사용)
+  1) AdSense 대시보드에서 받은 사이트 스크립트(adsbygoogle.js, data-ad-client="ca-pub-...")를
+     </head> 직전에 붙여넣습니다.
+  2) 본문의 "광고 영역" 주석이 있는 자리(상단·중단·하단)에 <ins class="adsbygoogle" ...> 광고 코드를 붙여넣습니다.
+  3) 우측 상단 "광고 자리 보기" 버튼으로 광고가 들어갈 위치를 미리 확인할 수 있습니다.
+  ※ 이 파일은 외부 스크립트·폰트·이미지 의존성이 없는 자체 완결형 페이지입니다.
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "모니터 인치·PPI·책상 거리 시뮬레이터",
+      "alternateName": "Monitor Size, PPI & Viewing Distance Simulator",
+      "url": "https://kmjj5664.github.io/monitor-calc/",
+      "description": "모니터 인치·화면 비율·해상도를 입력해 실제 가로세로 크기, PPI, 도트 피치, 레티나 최소 거리, 권장 시청 거리, 시야각(HFOV), Windows·macOS 권장 배율과 책상 위 점유율을 실시간으로 계산·비교하는 무료 웹 도구.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web browser)",
+      "inLanguage": "ko-KR",
+      "browserRequirements": "JavaScript를 지원하는 최신 웹 브라우저",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "모니터 A·B 실제 비율 크기 비교(겹쳐 보기·나란히 보기)",
+        "가로·세로 치수(cm/inch)와 화면 면적 비교",
+        "PPI·도트 피치·레티나 최소 거리 계산",
+        "권장 시청 거리와 현재 거리 기준 수평 시야각(HFOV) 판정",
+        "책상 가로·깊이별 점유율과 시야 콘 미리보기",
+        "Windows·macOS 권장 디스플레이 배율",
+        "PPI·거리별 텍스트 가독성 미리보기"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "27인치 QHD와 4K는 실체감이 얼마나 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "27인치 16:9 기준 QHD(2560×1440)는 PPI 약 108.8, 4K UHD(3840×2160)는 약 163.2로 픽셀 밀도가 약 1.5배 높습니다. 레티나 최소 거리(1분 시력 기준)는 QHD 80cm, 4K 54cm로, 책상에서 70cm 거리로 본다면 4K는 픽셀 경계가 거의 보이지 않고 QHD는 경계가 미세하게 보일 수 있습니다. 4K는 Windows 배율을 150%로 설정하면 QHD(100%)와 비슷한 글자 크기와 작업 공간(논리 2560×1440)을 유지하면서 선명도만 높일 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "내 책상 깊이에 맞는 모니터 크기는 어떻게 고르나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "눈과 화면 사이 거리를 책상 깊이보다 5~10cm 멀게 잡고, 수평 시야각 35~50°(사무·텍스트 기준)에 들어오는 크기를 고르면 좋습니다. 책상 깊이 50~60cm는 24~27인치, 60~70cm는 27~32인치, 70~80cm는 32~34인치, 80cm 이상은 34~49인치 울트라와이드나 대형 4K가 편안합니다. 시청 거리는 위 계산기의 ‘눈~화면 거리’ 슬라이더로 직접 바꿔가며 시야각과 배지를 확인해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PPI와 Windows 디스플레이 배율은 어떻게 설정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PPI는 √(가로 픽셀² + 세로 픽셀²) ÷ 대각선 인치로 계산합니다. Windows는 96 DPI를 기준으로 글자 크기를 잡기 때문에, 체감 PPI가 약 110 전후가 되도록 배율을 올리면 적당합니다. 27인치 QHD는 100%, 27인치 4K는 150%, 32인치 4K는 125%, 14인치 FHD+ 노트북은 150% 정도가 일반적이며, 이 시뮬레이터는 각 모니터의 PPI로 권장 배율을 자동 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "34인치 울트라와이드의 높이는 몇 인치 모니터와 같나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "34인치 21:9 울트라와이드(3440×1440)의 화면 크기는 약 79.4 × 34.0cm로, 27인치 16:9(약 59.8 × 33.6cm)와 높이가 사실상 같습니다. 폭은 약 1.33배 넓고 면적은 27인치의 약 1.34배로 31.3인치 16:9에 해당합니다. 49인치 32:9(5120×1440)는 약 119.8 × 33.7cm로 27인치 QHD 두 대를 베젤 없이 붙인 것과 같습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "레티나(픽셀이 안 보이는) 최소 거리는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "표준 시력(20/20)에서 구분할 수 있는 최소 시야각은 약 1분(1/60°)입니다. 픽셀 피치 p(mm)가 1분의 각도를 이루는 거리는 d = p ÷ tan(1′) ≈ 3437.75 × p(mm)이고, p = 25.4 ÷ PPI이므로 d(cm) ≈ 8737 ÷ PPI가 됩니다. 예를 들어 PPI 163.2인 27인치 4K는 약 54cm보다 멀리서 보면 개별 픽셀을 구분하기 어렵습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --ground:#F6F7F9;
+  --card:#FFFFFF;
+  --fill:#F3F4F6;
+  --fill-2:#E7E9ED;
+  --text:#111214;
+  --quiet:#5E6470;
+  --faint:#8B919C;
+  --key:#111214;
+  --on-key:#FFFFFF;
+  --line:rgba(17,18,20,.09);
+
+  --a:#2563eb;
+  --a-ink:#1d4ed8;
+  --a-fill:rgba(37,99,235,.10);
+  --a-tint:rgba(37,99,235,.06);
+  --a-shape:rgba(37,99,235,.15);
+  --a-cone:rgba(37,99,235,.13);
+  --a-btn:#2563eb;
+  --a-btn-ink:#ffffff;
+
+  --b:#f97316;
+  --b-ink:#c2410c;
+  --b-fill:rgba(249,115,22,.12);
+  --b-tint:rgba(249,115,22,.07);
+  --b-shape:rgba(249,115,22,.17);
+  --b-cone:rgba(249,115,22,.15);
+  --b-btn:#c2410c;
+  --b-btn-ink:#ffffff;
+
+  --good:#166534;
+  --good-bg:#dcfce7;
+  --warn:#92400e;
+  --warn-bg:#fef3c7;
+  --danger:#991b1b;
+  --danger-bg:#fee2e2;
+  --neutral:#475569;
+  --neutral-bg:#e8ebf0;
+
+  --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235E6470' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114;
+    --card:#1B1D22;
+    --fill:rgba(255,255,255,.07);
+    --fill-2:rgba(255,255,255,.15);
+    --text:#F4F5F7;
+    --quiet:#B6BAC4;
+    --faint:#868C97;
+    --key:#F4F5F7;
+    --on-key:#111214;
+    --line:rgba(255,255,255,.10);
+
+    --a:#60a5fa;
+    --a-ink:#93c5fd;
+    --a-fill:rgba(96,165,250,.16);
+    --a-tint:rgba(96,165,250,.10);
+    --a-shape:rgba(96,165,250,.20);
+    --a-cone:rgba(96,165,250,.17);
+    --a-btn:#60a5fa;
+    --a-btn-ink:#111214;
+
+    --b:#fb923c;
+    --b-ink:#fdba74;
+    --b-fill:rgba(251,146,60,.18);
+    --b-tint:rgba(251,146,60,.10);
+    --b-shape:rgba(251,146,60,.22);
+    --b-cone:rgba(251,146,60,.18);
+    --b-btn:#fb923c;
+    --b-btn-ink:#111214;
+
+    --good:#86efac;
+    --good-bg:rgba(34,197,94,.18);
+    --warn:#fcd34d;
+    --warn-bg:rgba(251,191,36,.18);
+    --danger:#fca5a5;
+    --danger-bg:rgba(248,113,113,.20);
+    --neutral:#cbd5e1;
+    --neutral-bg:rgba(203,213,225,.14);
+
+    --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23B6BAC4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ground);
+  color:var(--text);
+  font-family:Pretendard,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+[hidden]{display:none !important}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px calc(38px + env(safe-area-inset-bottom));}
+html[data-wide] .wrap{padding-left:24px;padding-right:24px;padding-bottom:48px;}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 2px 14px;}
+.top-copy{min-width:0}
+h1{margin:0 0 6px;font-size:clamp(22px,5.6vw,31px);line-height:1.18;letter-spacing:-.025em;font-weight:800;text-wrap:balance;}
+.sub{margin:0;color:var(--quiet);font-size:13.5px;line-height:1.5;max-width:62ch;}
+.ad-toggle{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:12.5px;font-weight:700;transition:transform .12s ease-out,background .15s ease-out,color .15s ease-out;}
+.ad-toggle[aria-pressed="true"]{background:var(--key);color:var(--on-key);}
+.ad-toggle:active{transform:scale(.96)}
+
+/* ---------- cards & layout ---------- */
+.card{background:var(--card);border-radius:20px;padding:16px;margin-top:14px;min-width:0;}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+h2{margin:0;font-size:17px;letter-spacing:-.015em;line-height:1.3;}
+h3{letter-spacing:-.01em;}
+.pill{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:11.5px;font-weight:700;white-space:nowrap;}
+.card-sub{margin:-4px 0 12px;color:var(--quiet);font-size:12.5px;line-height:1.55;}
+
+.layout{display:block;min-width:0;}
+.col{min-width:0;}
+html[data-wide] .layout{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:16px;align-items:start;}
+html[data-wide] .col>.card:first-child{margin-top:14px;}
+
+/* ---------- monitor config ---------- */
+.mon-a{--accent:var(--a);--accent-ink:var(--a-ink);--accent-fill:var(--a-fill);--accent-tint:var(--a-tint);--accent-btn:var(--a-btn);--accent-btn-ink:var(--a-btn-ink);}
+.mon-b{--accent:var(--b);--accent-ink:var(--b-ink);--accent-fill:var(--b-fill);--accent-tint:var(--b-tint);--accent-btn:var(--b-btn);--accent-btn-ink:var(--b-btn-ink);}
+.txt-a{color:var(--a-ink);fill:var(--a-ink);}
+.txt-b{color:var(--b-ink);fill:var(--b-ink);}
+.txt-warn{color:var(--warn);fill:var(--warn);}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;}
+
+.seg{display:inline-flex;background:var(--fill);border-radius:999px;padding:3px;gap:2px;}
+.seg-btn{min-height:44px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--quiet);font-size:12.5px;font-weight:700;white-space:nowrap;transition:transform .12s ease-out,background .15s ease-out,color .15s ease-out;}
+.seg-btn[aria-pressed="true"]{background:var(--key);color:var(--on-key);}
+.seg-btn:active{transform:scale(.96)}
+
+.mon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:12px;}
+.mon-card{background:var(--fill);border-radius:14px;padding:12px;min-width:0;}
+.mon-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.mon-head h3{margin:0;font-size:15px;}
+.mon-sum{margin-left:auto;color:var(--quiet);font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.chips{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;min-width:0;margin:0 -2px 6px;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
+.chip{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:44px;padding:6px 11px;border:0;border-radius:12px;background:var(--card);color:var(--text);font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;scroll-snap-align:start;transition:transform .12s ease-out,background .15s ease-out,color .15s ease-out;}
+.chip small{font-size:10px;font-weight:600;color:var(--quiet);letter-spacing:.01em;}
+.chip[aria-pressed="true"]{background:var(--accent-btn);color:var(--accent-btn-ink);}
+.chip[aria-pressed="true"] small{color:inherit;opacity:.82;}
+.chip:active{transform:scale(.96)}
+
+.field-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.field-row>label{font-size:12.5px;font-weight:700;color:var(--quiet);}
+.num-wrap{display:flex;align-items:center;gap:5px;height:44px;padding:0 11px;border-radius:12px;background:var(--card);}
+.num-wrap:focus-within{box-shadow:0 0 0 2px var(--accent);}
+.num-wrap input{width:62px;padding:0;border:0;background:transparent;outline:0;text-align:right;font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:19px;font-weight:600;letter-spacing:.01em;color:var(--text);-moz-appearance:textfield;appearance:textfield;}
+.num-wrap input::-webkit-outer-spin-button,.num-wrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.num-wrap span{font-size:12px;color:var(--quiet);font-weight:600;}
+
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;padding:0;background:transparent;cursor:pointer;touch-action:pan-y;}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--accent,var(--key)) 0 var(--pct,50%),var(--fill-2) var(--pct,50%) 100%);}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--accent,var(--key));border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:var(--fill-2);}
+input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:var(--accent,var(--key));}
+input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:var(--accent,var(--key));border:3px solid var(--card);}
+input[type=range]:focus-visible{outline:none;}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent,var(--key));}
+
+.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.field>span{font-size:11.5px;font-weight:700;color:var(--quiet);}
+select{-webkit-appearance:none;appearance:none;width:100%;height:44px;padding:0 30px 0 11px;border:0;border-radius:12px;background-color:var(--card);background-image:var(--select-arrow);background-repeat:no-repeat;background-position:right 10px center;color:var(--text);font-size:12.5px;font-weight:700;text-overflow:ellipsis;cursor:pointer;}
+select:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.custom-res{display:flex;align-items:center;gap:6px;margin-top:8px;}
+.custom-res input{width:100%;min-width:0;height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--card);color:var(--text);font-family:"JetBrains Mono",Pretendard,monospace;font-size:13.5px;font-weight:600;-moz-appearance:textfield;appearance:textfield;}
+.custom-res input::-webkit-outer-spin-button,.custom-res input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.custom-res input:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.custom-res span{color:var(--quiet);font-weight:600;flex:none;}
+.hint{margin:8px 0 0;font-size:11.5px;line-height:1.45;color:var(--warn);font-weight:600;}
+
+.shared-controls{margin-top:14px;display:grid;gap:4px;}
+.slider-field{min-width:0;}
+.slider-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+.slider-head label{font-size:12.5px;font-weight:700;color:var(--quiet);}
+.slider-head output{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1;}
+.range-ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);font-weight:600;margin-top:-6px;padding:0 2px;}
+.desk-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;}
+
+/* ---------- visual card ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.legend-item{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 10px;border-radius:999px;background:var(--fill);font-size:11.5px;font-weight:600;color:var(--quiet);}
+.legend-item b{font-weight:800;}
+.svg-wrap{width:100%;min-width:0;overflow:hidden;}
+.svg-wrap svg{display:block;width:100%;height:auto;overflow:visible;font-family:Pretendard,system-ui,sans-serif;}
+.viz-note{margin:8px 0 0;font-size:11.5px;color:var(--quiet);line-height:1.5;}
+.visual-sub{margin-top:16px;}
+.visual-sub h3{margin:0 0 2px;font-size:14.5px;}
+.desk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;margin-top:8px;}
+.desk-stat{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0;padding:8px 10px;border-radius:10px;background:var(--fill);font-size:11.5px;}
+.desk-stat .k{color:var(--quiet);font-weight:600;flex:none;}
+.desk-stat .v{text-align:right;min-width:0;}
+
+/* SVG parts */
+.rect-a{fill:var(--a-shape);stroke:var(--a);stroke-width:2;}
+.rect-b{fill:var(--b-shape);stroke:var(--b);stroke-width:2;}
+.rect-b.dash{stroke-dasharray:6 4;}
+.rect-label{font-size:11px;font-weight:800;paint-order:stroke;stroke:var(--card);stroke-width:3.6px;stroke-linejoin:round;}
+.dim-line{stroke-width:1.5;fill:none;}
+.dim-head{stroke:none;}
+.ext-line{stroke:var(--faint);stroke-width:1;stroke-dasharray:2 3;opacity:.85;}
+.g-a .dim-line{stroke:var(--a)}
+.g-a .dim-head{fill:var(--a)}
+.g-a .dim-text{fill:var(--a-ink)}
+.g-b .dim-line{stroke:var(--b)}
+.g-b .dim-head{fill:var(--b)}
+.g-b .dim-text{fill:var(--b-ink)}
+.dim-text{font-size:10.6px;font-weight:800;paint-order:stroke;stroke:var(--card);stroke-width:3.4px;stroke-linejoin:round;}
+.dim-text2{font-weight:600;font-size:9.8px;}
+.g-soft .dim-line,.g-soft .line-soft{stroke:var(--quiet)}
+.g-soft .dim-text,.g-soft .scale-text{fill:var(--quiet)}
+.scale-bar{stroke:var(--quiet);stroke-width:1.5;fill:none;}
+.scale-text{font-size:10px;font-weight:700;}
+.cone-a{fill:var(--a-cone);stroke:none;}
+.cone-b{fill:var(--b-cone);stroke:none;}
+.desk-rect{fill:var(--fill);stroke:var(--line);stroke-width:1.5;}
+.bar-a{stroke:var(--a);stroke-width:5.5;stroke-linecap:round;}
+.bar-b{stroke:var(--b);stroke-width:5.5;stroke-linecap:round;}
+.desk-label{font-size:10.5px;font-weight:700;fill:var(--quiet);paint-order:stroke;stroke:var(--card);stroke-width:3px;}
+.bar-label{font-size:11px;font-weight:800;paint-order:stroke;stroke:var(--card);stroke-width:3.4px;}
+.dist-line{stroke:var(--faint);stroke-width:1.3;fill:none;}
+.eye-dot{fill:var(--text);}
+.eye-ring{fill:var(--card);}
+
+/* ---------- results ---------- */
+.stat-hero{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch;}
+.mon-stat{min-width:0;padding:11px;border-radius:14px;background:var(--accent-tint);}
+.mon-tag{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--accent-ink);line-height:1.3;}
+.mon-tag span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.big-num{display:flex;align-items:baseline;gap:4px;margin-top:3px;}
+.big-num span{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:34px;line-height:1;font-weight:600;letter-spacing:.01em;color:var(--accent-ink);}
+.big-num small{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--quiet);}
+.sub-line{margin-top:3px;font-size:11px;color:var(--quiet);}
+.badges{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:9px;}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700;line-height:1.35;}
+.badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none;}
+.badge.good{background:var(--good-bg);color:var(--good);}
+.badge.warn{background:var(--warn-bg);color:var(--warn);}
+.badge.danger{background:var(--danger-bg);color:var(--danger);}
+.badge.neutral{background:var(--neutral-bg);color:var(--neutral);}
+.badge.info{background:var(--card);color:var(--quiet);}
+.vs{align-self:center;font-size:10px;font-weight:800;color:var(--faint);letter-spacing:.04em;}
+
+.spec-table{width:100%;margin-top:16px;border-collapse:collapse;table-layout:fixed;font-size:12px;}
+.spec-table th{padding:0 0 6px;text-align:right;font-size:10.5px;font-weight:800;color:var(--quiet);vertical-align:bottom;}
+.spec-table th:first-child{text-align:left;}
+.spec-table th.th-a{color:var(--a-ink);}
+.spec-table th.th-b{color:var(--b-ink);}
+.spec-table td{padding:8px 0;text-align:right;vertical-align:top;line-height:1.35;}
+.spec-table td:first-child{text-align:left;color:var(--quiet);font-weight:600;padding-right:4px;}
+.spec-table td b{font-weight:700;color:var(--text);}
+.spec-table td .u{display:block;font-size:10px;font-weight:600;color:var(--quiet);line-height:1.35;}
+.spec-table td.diff{font-weight:700;color:var(--quiet);font-size:11.5px;white-space:nowrap;}
+.spec-table td.diff.same{color:var(--faint);font-weight:600;}
+.spec-table col.c1{width:29%}
+.spec-table col.c2{width:25%}
+.spec-table col.c3{width:25%}
+.spec-table col.c4{width:21%}
+.tbl-note{margin:8px 0 0;font-size:10.5px;color:var(--faint);line-height:1.5;}
+.summary{margin-top:12px;padding:12px;border-radius:12px;background:var(--fill);font-size:12.5px;line-height:1.6;}
+.summary b{font-weight:800;}
+
+/* ---------- crisp preview ---------- */
+.crisp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;}
+.crisp-panel{margin:0;min-width:0;padding:10px;border-radius:14px;background:var(--fill);}
+.crisp-panel figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-bottom:8px;font-size:11px;font-weight:600;color:var(--quiet);line-height:1.35;}
+.crisp-panel figcaption b{font-size:12px;font-weight:800;color:var(--accent-ink);}
+.crisp-panel canvas{display:block;width:100%;aspect-ratio:2.2 / 1;height:auto;border-radius:10px;background:#0b1220;border:1.5px solid var(--accent);}
+.crisp-state{margin:8px 0 0;font-size:11px;font-weight:700;line-height:1.45;color:var(--quiet);}
+.crisp-state.good{color:var(--good);}
+.crisp-state.warn{color:var(--warn);}
+
+/* ---------- guide ---------- */
+.guide{padding:18px 16px 10px;}
+.guide>h2{font-size:20px;letter-spacing:-.02em;}
+.guide .lead{margin:4px 0 2px;color:var(--quiet);font-size:12.5px;line-height:1.6;}
+.guide article{padding:14px 0 4px;}
+.guide h3{margin:0 0 6px;font-size:15.5px;line-height:1.35;}
+.guide p{margin:0 0 8px;font-size:13px;line-height:1.7;}
+.guide p.muted{color:var(--quiet);font-size:12.5px;}
+.guide ul{margin:0 0 8px;padding-left:18px;font-size:13px;line-height:1.7;}
+.guide li{margin-bottom:2px;}
+.tbl{background:var(--fill);border-radius:12px;padding:4px 12px;margin:8px 0 12px;overflow-x:auto;min-width:0;-webkit-overflow-scrolling:touch;}
+.tbl table{width:100%;min-width:380px;border-collapse:collapse;font-size:12px;}
+.tbl th{padding:8px 4px;text-align:right;font-size:10.5px;font-weight:800;color:var(--quiet);white-space:nowrap;}
+.tbl td{padding:8px 4px;text-align:right;line-height:1.4;}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0;font-weight:600;}
+.tbl th:last-child,.tbl td:last-child{padding-right:0;}
+.faq{margin-top:6px;}
+.faq details{margin-top:8px;border-radius:12px;background:var(--fill);overflow:hidden;}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 14px;font-size:13px;font-weight:700;line-height:1.45;cursor:pointer;list-style:none;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"+";flex:none;font-size:18px;font-weight:500;color:var(--quiet);line-height:1;}
+.faq details[open] summary::after{content:"–";}
+.faq .faq-a{padding:0 14px 13px;font-size:12.5px;line-height:1.7;color:var(--quiet);}
+
+/* ---------- ads / affiliate placeholders ---------- */
+.ad-slot{display:none;align-items:center;justify-content:center;flex-direction:column;gap:3px;min-height:96px;margin-top:14px;padding:12px;border:1.5px dashed var(--faint);border-radius:14px;text-align:center;font-size:11.5px;font-weight:600;color:var(--faint);line-height:1.45;}
+.ad-slot b{font-size:12px;font-weight:800;color:var(--quiet);}
+body.show-ads .ad-slot{display:flex;}
+.ad-affiliate{display:none;margin-top:14px;padding:16px;border:1.5px dashed var(--faint);border-radius:20px;background:var(--card);}
+body.show-ads .ad-affiliate{display:block;}
+.ad-affiliate .flag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:10.5px;font-weight:800;margin-bottom:6px;}
+.ad-affiliate h3{margin:0 0 4px;font-size:14.5px;}
+.ad-affiliate p{margin:0 0 10px;font-size:12px;color:var(--quiet);line-height:1.55;}
+.aff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;}
+.aff-card{display:flex;align-items:center;justify-content:center;min-height:72px;padding:8px;border:1.5px dashed var(--faint);border-radius:12px;font-size:11px;font-weight:700;color:var(--faint);text-align:center;}
+
+/* ---------- footer ---------- */
+.site-footer{margin-top:22px;padding:16px 2px 4px;color:var(--quiet);font-size:11.5px;line-height:1.65;}
+.footer-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px;font-weight:700;}
+.footer-links a{color:var(--quiet);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .15s ease-out,border-color .15s ease-out;}
+.footer-links a:hover{color:var(--text);border-color:var(--faint);}
+.footer-links .ph{border-bottom:1px dashed var(--faint);}
+.site-footer p{margin:0 0 6px;}
+.site-footer .copy{color:var(--faint);}
+
+@media (max-width:359px){
+  .big-num span{font-size:29px;}
+  .mon-stat{padding:9px;}
+  .vs{display:none;}
+  .stat-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="top-copy">
+      <h1>모니터 인치·PPI·책상 거리 시뮬레이터</h1>
+      <p class="sub">27인치 QHD와 4K, 실제로 얼마나 다르게 보일까요? 모니터 크기·화소 밀도(PPI)·시청 거리·시야각을 실시간으로 비교합니다.</p>
+    </div>
+    <button type="button" class="ad-toggle" id="adToggle" aria-pressed="false" title="Google AdSense·제휴 영역이 들어갈 자리를 미리 봅니다">광고 자리 보기</button>
+  </header>
+
+  <!-- 광고 영역: 상단 배너 — AdSense 승인 후 이 자리에 반응형 광고 코드를 붙여넣으세요 -->
+  <div class="ad-slot ad-top" role="note" aria-label="광고 자리 예시">
+    <b>광고 영역 · 상단 배너</b>
+    <span>Google AdSense 반응형 (PC 728×90 / 모바일 320×100 자리)</span>
+  </div>
+
+  <main class="layout">
+    <div class="col col-left">
+
+      <!-- ================= 설정 ================= -->
+      <section class="card" aria-labelledby="ctrlTitle">
+        <div class="section-head">
+          <h2 id="ctrlTitle">모니터 설정</h2>
+          <div class="seg" role="group" aria-label="모니터 비교 보기 방식">
+            <button type="button" class="seg-btn" data-mode="overlay" aria-pressed="true">겹쳐 보기</button>
+            <button type="button" class="seg-btn" data-mode="side" aria-pressed="false">나란히 보기</button>
+          </div>
+        </div>
+
+        <div class="mon-grid">
+          <div class="mon-card mon-a">
+            <div class="mon-head">
+              <span class="dot"></span>
+              <h3>모니터 A</h3>
+              <span class="mon-sum" id="sumA">27″ · QHD</span>
+            </div>
+            <div class="chips" id="presetsA" role="group" aria-label="모니터 A 인기 구성"></div>
+            <div class="field-row">
+              <label for="diagA">대각선 크기</label>
+              <div class="num-wrap">
+                <input id="diagA" type="number" min="10" max="65" step="0.1" inputmode="decimal" value="27" aria-label="모니터 A 대각선 인치">
+                <span>인치</span>
+              </div>
+            </div>
+            <input id="diagRangeA" type="range" min="10" max="65" step="0.1" value="27" aria-label="모니터 A 대각선 슬라이더">
+            <div class="two-fields">
+              <label class="field"><span>화면 비율</span><select id="arA" aria-label="모니터 A 화면 비율"></select></label>
+              <label class="field"><span>해상도</span><select id="resA" aria-label="모니터 A 해상도"></select></label>
+            </div>
+            <div class="custom-res" id="customA" hidden>
+              <input id="rwA" type="number" min="320" max="15360" step="1" inputmode="numeric" value="2560" aria-label="모니터 A 가로 픽셀">
+              <span>×</span>
+              <input id="rhA" type="number" min="200" max="8640" step="1" inputmode="numeric" value="1440" aria-label="모니터 A 세로 픽셀">
+            </div>
+            <p class="hint" id="ratioHintA" hidden></p>
+          </div>
+
+          <div class="mon-card mon-b">
+            <div class="mon-head">
+              <span class="dot"></span>
+              <h3>모니터 B</h3>
+              <span class="mon-sum" id="sumB">27″ · 4K UHD</span>
+            </div>
+            <div class="chips" id="presetsB" role="group" aria-label="모니터 B 인기 구성"></div>
+            <div class="field-row">
+              <label for="diagB">대각선 크기</label>
+              <div class="num-wrap">
+                <input id="diagB" type="number" min="10" max="65" step="0.1" inputmode="decimal" value="27" aria-label="모니터 B 대각선 인치">
+                <span>인치</span>
+              </div>
+            </div>
+            <input id="diagRangeB" type="range" min="10" max="65" step="0.1" value="27" aria-label="모니터 B 대각선 슬라이더">
+            <div class="two-fields">
+              <label class="field"><span>화면 비율</span><select id="arB" aria-label="모니터 B 화면 비율"></select></label>
+              <label class="field"><span>해상도</span><select id="resB" aria-label="모니터 B 해상도"></select></label>
+            </div>
+            <div class="custom-res" id="customB" hidden>
+              <input id="rwB" type="number" min="320" max="15360" step="1" inputmode="numeric" value="3840" aria-label="모니터 B 가로 픽셀">
+              <span>×</span>
+              <input id="rhB" type="number" min="200" max="8640" step="1" inputmode="numeric" value="2160" aria-label="모니터 B 세로 픽셀">
+            </div>
+            <p class="hint" id="ratioHintB" hidden></p>
+          </div>
+        </div>
+
+        <div class="shared-controls">
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="dist">눈~화면 거리</label>
+              <output id="distOut" for="dist">70 cm</output>
+            </div>
+            <input id="dist" type="range" min="30" max="120" step="1" value="70">
+            <div class="range-ticks" aria-hidden="true"><span>30 cm</span><span>70 cm</span><span>120 cm</span></div>
+          </div>
+          <div class="desk-grid">
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="deskW">책상 가로</label>
+                <output id="deskWOut" for="deskW">140 cm</output>
+              </div>
+              <input id="deskW" type="range" min="100" max="200" step="1" value="140">
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="deskD">책상 깊이</label>
+                <output id="deskDOut" for="deskD">70 cm</output>
+              </div>
+              <input id="deskD" type="range" min="50" max="90" step="1" value="70">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 비주얼 ================= -->
+      <section class="card" aria-labelledby="vizTitle">
+        <div class="section-head">
+          <h2 id="vizTitle">실제 크기 비교 도면</h2>
+          <span class="pill" id="vizScalePill">같은 축척</span>
+        </div>
+        <div class="legend">
+          <span class="legend-item mon-a"><span class="dot"></span><b class="txt-a" id="covA">모니터 A</b></span>
+          <span class="legend-item mon-b"><span class="dot"></span><b class="txt-b" id="covB">모니터 B</b></span>
+        </div>
+        <div class="svg-wrap" id="cmpWrap"></div>
+        <p class="viz-note" id="cmpNote">두 모니터를 같은 바닥선에 맞춰 겹친 도면입니다. A는 파란 실선, B는 주황 점선이며 진한 영역이 두 화면의 공통 영역입니다. 모든 치수는 베젤을 제외한 패널 크기(cm) 기준입니다.</p>
+
+        <div class="visual-sub">
+          <h3>책상 위 점유율 · 위에서 본 시야</h3>
+          <div class="svg-wrap" id="deskWrap"></div>
+          <div class="desk-stats" id="deskStats"></div>
+          <p class="viz-note">책상 뒤쪽 6cm 지점에 화면을 두고, 눈이 화면에서 설정한 거리만큼 떨어져 있다고 가정한 평면도입니다. (책상 앞쪽으로 눈이 조금 나와 있는 위치도 그대로 표시됩니다.)</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="col col-right">
+
+      <!-- ================= 결과 ================= -->
+      <section class="card" aria-labelledby="resTitle">
+        <div class="section-head">
+          <h2 id="resTitle">실시간 계산 결과</h2>
+          <span class="pill" id="distPill">시청 거리 70 cm</span>
+        </div>
+        <div class="stat-hero">
+          <div class="mon-stat mon-a">
+            <div class="mon-tag"><span class="dot"></span><span id="heroTagA">모니터 A</span></div>
+            <div class="big-num"><span id="ppiA">–</span><small>PPI</small></div>
+            <div class="sub-line" id="pitchA">도트 피치 –</div>
+            <div class="badges" id="badgeA"></div>
+          </div>
+          <div class="vs" aria-hidden="true">VS</div>
+          <div class="mon-stat mon-b">
+            <div class="mon-tag"><span class="dot"></span><span id="heroTagB">모니터 B</span></div>
+            <div class="big-num"><span id="ppiB">–</span><small>PPI</small></div>
+            <div class="sub-line" id="pitchB">도트 피치 –</div>
+            <div class="badges" id="badgeB"></div>
+          </div>
+        </div>
+
+        <table class="spec-table" aria-label="모니터 A와 B 상세 스펙 비교">
+          <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" class="th-a">A</th><th scope="col" class="th-b">B</th><th scope="col">B − A</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p class="tbl-note">‘차이’ 열은 A를 기준(100%)으로 본 B의 상대값입니다. 레티나 최소 거리 = 8737 ÷ PPI (1분 시력 기준), 권장 시청 거리 = 수평 시야각 35~50°가 되는 거리 범위입니다.</p>
+        <p class="summary" id="summaryText"></p>
+      </section>
+
+      <!-- ================= 가독성 미리보기 ================= -->
+      <section class="card crisp-card" aria-labelledby="crispTitle">
+        <div class="section-head">
+          <h2 id="crispTitle">가독성 미리보기</h2>
+          <span class="pill">같은 시야 4° 확대</span>
+        </div>
+        <p class="card-sub">두 모니터를 각 모니터의 권장 Windows 배율로 설정했을 때, 같은 거리에서 눈에 보이는 4° 시야 창의 글씨 크기와 픽셀 경계를 시뮬레이션합니다. 1픽셀이 1분(1/60°)보다 작게 보이면 사람의 눈에는 픽셀 경계가 구분되지 않습니다.</p>
+        <div class="crisp-grid">
+          <figure class="crisp-panel mon-a">
+            <figcaption><span class="dot"></span><b>모니터 A</b><span id="crispMetaA">–</span></figcaption>
+            <canvas id="crispA" role="img" aria-label="모니터 A의 텍스트 가독성 시뮬레이션 화면"></canvas>
+            <p class="crisp-state" id="crispStateA">–</p>
+          </figure>
+          <figure class="crisp-panel mon-b">
+            <figcaption><span class="dot"></span><b>모니터 B</b><span id="crispMetaB">–</span></figcaption>
+            <canvas id="crispB" role="img" aria-label="모니터 B의 텍스트 가독성 시뮬레이션 화면"></canvas>
+            <p class="crisp-state" id="crispStateB">–</p>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 광고 영역: 본문 중간 — AdSense 승인 후 이 자리에 반응형 광고 코드를 붙여넣으세요 -->
+  <div class="ad-slot ad-mid" role="note" aria-label="광고 자리 예시">
+    <b>광고 영역 · 본문 중간</b>
+    <span>Google AdSense 반응형 (본문 카드 사이 자연 삽입 자리)</span>
+  </div>
+
+  <!-- ================= 가이드 / FAQ ================= -->
+  <section class="card guide" id="guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">모니터 선택 가이드</h2>
+    <p class="lead">같은 인치라도 해상도와 책상 깊이에 따라 체감이 완전히 달라집니다. 아래 숫자는 이 페이지의 계산기와 같은 공식으로 계산한 대표값입니다.</p>
+
+    <article>
+      <h3>27인치 QHD vs 4K, 실체감 차이</h3>
+      <p>27인치 16:9 기준 QHD(2560×1440)는 PPI 약 108.8, 4K UHD(3840×2160)는 약 163.2로 픽셀 밀도가 약 1.5배 높습니다. 같은 27인치라도 4K는 픽셀 피치가 0.233mm에서 0.156mm로 줄어들어 글자 획의 계단 현상이 거의 사라집니다. 레티나 최소 거리(1분 시력 기준)는 QHD 80cm, 4K 54cm로, 책상에서 70cm 거리로 본다면 4K는 픽셀 경계가 보이지 않고 QHD는 경계가 아주 미세하게 보일 수 있습니다.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>항목</th><th>27″ QHD</th><th>27″ 4K UHD</th></tr></thead>
+          <tbody>
+            <tr><td>PPI</td><td>108.8</td><td>163.2</td></tr>
+            <tr><td>도트 피치</td><td>0.233 mm</td><td>0.156 mm</td></tr>
+            <tr><td>레티나 최소 거리</td><td>80 cm</td><td>54 cm</td></tr>
+            <tr><td>Windows 권장 배율</td><td>100%</td><td>150%</td></tr>
+            <tr><td>배율 적용 논리 해상도</td><td>2560×1440</td><td>2560×1440</td></tr>
+            <tr><td>픽셀 수 (4K ÷ QHD)</td><td>1배</td><td>2.25배</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>4K를 100% 배율 그대로 쓰면 글자가 작아 눈이 피로해지므로 150% 배율을 권장합니다. 150%에서 논리 해상도는 2560×1440이 되어 QHD와 같은 작업 공간을 쓰면서 선명도만 높아집니다. 다만 게임에서는 4K가 QHD보다 픽셀을 2.25배 더 그려야 해서 그래픽카드 부담이 큽니다. 문서·코딩·영상 편집·사진 보정이 중심이라면 4K, 고주사율 게임이 중심이라면 QHD나 4K 144Hz 이상을 예산에 맞게 고르는 것이 좋습니다.</p>
+    </article>
+
+    <article>
+      <h3>책상 깊이별 추천 모니터 크기</h3>
+      <p>눈과 화면 사이 거리는 책상 깊이보다 5~10cm 멀게 잡히는 경우가 많습니다(모니터 뒤 여백 + 앉았을 때 눈 위치). 이 거리에서 수평 시야각 35~50° 안에 들어오는 크기가 사무·텍스트 작업에 편안합니다. 시야각이 50°를 넘기 시작하면 몰입감은 좋아지지만 화면 양끝을 보려고 고개를 돌려야 하고, 30° 아래로 떨어지면 글씨가 작게 느껴집니다.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>책상 깊이</th><th>실제 시청 거리</th><th>추천 크기</th><th>참고</th></tr></thead>
+          <tbody>
+            <tr><td>50~60 cm</td><td>55~70 cm</td><td>24~27인치</td><td>27″ QHD · FHD</td></tr>
+            <tr><td>60~70 cm</td><td>65~80 cm</td><td>27~32인치</td><td>27″ QHD·4K, 32″ QHD</td></tr>
+            <tr><td>70~80 cm</td><td>75~90 cm</td><td>32~34인치</td><td>32″ 4K, 34″ UWQHD</td></tr>
+            <tr><td>80 cm 이상</td><td>85~100 cm+</td><td>34~49인치</td><td>49″는 100cm 이상 권장</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>모니터 암을 쓰면 화면을 책상 뒤쪽까지 밀어 넣을 수 있어 같은 깊이에서도 시청 거리를 5~10cm 더 확보할 수 있습니다. 반대로 스탠드를 책상 앞쪽에 두거나 벽에 붙여 책상 깊이를 다 쓰는 배치라면 한 단계 작은 크기가 안전합니다. 가로 폭도 함께 보세요. 27인치 화면 폭은 약 60cm라서 120cm 책상에서는 양옆에 각각 30cm의 여유가 생깁니다.</p>
+    </article>
+
+    <article>
+      <h3>PPI와 Windows 배율 설정 팁</h3>
+      <p>PPI(픽셀 밀도)는 <b>√(가로 픽셀² + 세로 픽셀²) ÷ 대각선 인치</b>로 계산합니다. 예를 들어 27인치 4K는 √(3840² + 2160²) ÷ 27 ≈ 163.2 PPI입니다. Windows는 96 DPI를 기준으로 글자 크기를 잡기 때문에 PPI가 140 이상으로 높아지면 같은 배율에서 글씨가 작아집니다. 체감 PPI가 약 110 전후가 되도록 배율을 고르면 대부분의 모니터에서 적당한 크기가 됩니다.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>모니터</th><th>PPI</th><th>권장 배율</th><th>논리 해상도</th></tr></thead>
+          <tbody>
+            <tr><td>24″ FHD</td><td>91.8</td><td>100%</td><td>1920×1080</td></tr>
+            <tr><td>27″ FHD</td><td>81.6</td><td>100%</td><td>1920×1080</td></tr>
+            <tr><td>27″ QHD</td><td>108.8</td><td>100%</td><td>2560×1440</td></tr>
+            <tr><td>27″ 4K UHD</td><td>163.2</td><td>150%</td><td>2560×1440</td></tr>
+            <tr><td>32″ 4K UHD</td><td>137.7</td><td>125%</td><td>3072×1728</td></tr>
+            <tr><td>34″ UWQHD</td><td>109.7</td><td>100%</td><td>3440×1440</td></tr>
+            <tr><td>14″ FHD+ 노트북</td><td>161.7</td><td>150%</td><td>1280×800</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><b>125%·150%에서 예전 프로그램이 흐릿할 때</b>: Windows 설정 → 시스템 → 디스플레이 → 고급 배율에서 ‘앱 스케일링 수정’을 켜거나 해당 앱을 껐다 켜 보세요.</li>
+        <li><b>글자 번짐이 신경 쓰일 때</b>: Windows ‘ClearType 텍스트 조정’에서 RGB 서브픽셀 배열에 맞게 한 번 조정하면 획이 또렷해집니다.</li>
+        <li><b>게임은 네이티브 해상도로</b>: 배율은 UI 크기만 바꾸고 게임 렌더링 해상도에는 영향을 주지 않습니다. 고주사율 게이밍에서는 케이블(DP 1.4 / HDMI 2.1)과 GPU 출력 규격도 함께 확인하세요.</li>
+        <li><b>macOS</b>: Retina 모드(HiDPI 2배)를 켜면 27인치 4K에서 논리 2560×1440 수준의 ‘더 많은 공간’ 스케일을 쓸 수 있습니다.</li>
+      </ul>
+    </article>
+
+    <article>
+      <h3>울트라와이드 34인치 높이는 몇 인치와 같을까?</h3>
+      <p>34인치 21:9 울트라와이드(3440×1440)는 화면 크기가 약 79.4 × 34.0cm입니다. 27인치 16:9(약 59.8 × 33.6cm)와 높이가 사실상 같아서, 나란히 두면 34인치가 좌우로만 길어진 모습입니다. 면적은 27인치의 약 1.34배(31.3인치 16:9 상당)이고 PPI는 약 109.7로 27인치 QHD(108.8)와 비슷해 같은 거리에서 글자 크기와 선명도가 비슷하게 느껴집니다.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>모델</th><th>화면 크기 (cm)</th><th>높이 비교</th><th>면적</th><th>PPI</th></tr></thead>
+          <tbody>
+            <tr><td>27″ 16:9 QHD</td><td>59.8 × 33.6</td><td>기준</td><td>2,009 cm²</td><td>108.8</td></tr>
+            <tr><td>34″ 21:9 UWQHD</td><td>79.4 × 34.0</td><td>27″와 동일 (+1.2%)</td><td>2,700 cm²</td><td>109.7</td></tr>
+            <tr><td>49″ 32:9 DQHD</td><td>119.8 × 33.7</td><td>27″와 동일</td><td>4,040 cm²</td><td>108.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>49인치 32:9 DQHD(5120×1440)는 27인치 QHD 두 대를 베젤 없이 붙인 것과 같습니다. 다만 폭이 약 120cm라서 140cm 책상에서 양옆 여유가 각각 10cm밖에 남지 않습니다. 또 70cm 거리에서는 수평 시야각이 80°를 넘어 너무 가깝게 느껴지므로, 49인치를 제대로 쓰려면 시청 거리 100cm 이상(여유 있게는 120~150cm)과 책상 깊이 80cm 이상을 권장합니다.</p>
+    </article>
+
+    <article>
+      <h3>레티나 최소 거리와 시야각 공식</h3>
+      <p>사람의 표준 시력(20/20)에서 두 점을 구분할 수 있는 최소 시야각은 약 1분(1/60°)입니다. 픽셀 피치 p(mm)가 1분의 각도를 이루는 거리는 d = p ÷ tan(1′) ≈ 3437.75 × p(mm)이고, p = 25.4 ÷ PPI이므로 <b>d(cm) ≈ 8737 ÷ PPI</b>가 됩니다. 이 거리보다 멀리서 보면 개별 픽셀을 구분하기 어렵습니다. 예를 들어 PPI 163.2인 27인치 4K는 54cm, PPI 108.8인 27인치 QHD는 80cm입니다.</p>
+      <p>수평 시야각(HFOV)은 <b>2 × arctan(화면 가로 ÷ (2 × 시청 거리))</b>로 계산합니다. 이 계산기에서는 HFOV 35~50°를 사무·텍스트 작업의 권장 범위로, 50~70°를 몰입형 게이밍·영화 감상 영역으로 안내합니다. 70°를 넘으면 화면이 너무 가까워 눈의 피로와 어지럼이 생기기 쉽고, 24° 아래면 글씨가 작게 느껴집니다.</p>
+    </article>
+
+    <div class="faq">
+      <h3 style="margin-top:16px">자주 묻는 질문 (FAQ)</h3>
+      <details>
+        <summary>27인치 QHD와 4K는 실체감이 얼마나 다른가요?</summary>
+        <div class="faq-a">27인치 16:9 기준 QHD(2560×1440)는 PPI 약 108.8, 4K UHD(3840×2160)는 약 163.2로 픽셀 밀도가 약 1.5배 높습니다. 레티나 최소 거리(1분 시력 기준)는 QHD 80cm, 4K 54cm로, 책상에서 70cm 거리로 본다면 4K는 픽셀 경계가 거의 보이지 않고 QHD는 경계가 미세하게 보일 수 있습니다. 4K는 Windows 배율을 150%로 설정하면 QHD(100%)와 비슷한 글자 크기와 작업 공간(논리 2560×1440)을 유지하면서 선명도만 높일 수 있습니다.</div>
+      </details>
+      <details>
+        <summary>내 책상 깊이에 맞는 모니터 크기는 어떻게 고르나요?</summary>
+        <div class="faq-a">눈과 화면 사이 거리를 책상 깊이보다 5~10cm 멀게 잡고, 수평 시야각 35~50°(사무·텍스트 기준)에 들어오는 크기를 고르면 좋습니다. 책상 깊이 50~60cm는 24~27인치, 60~70cm는 27~32인치, 70~80cm는 32~34인치, 80cm 이상은 34~49인치 울트라와이드나 대형 4K가 편안합니다. 시청 거리는 위 계산기의 ‘눈~화면 거리’ 슬라이더로 직접 바꿔가며 시야각과 배지를 확인해 보세요.</div>
+      </details>
+      <details>
+        <summary>PPI와 Windows 디스플레이 배율은 어떻게 설정하나요?</summary>
+        <div class="faq-a">PPI는 √(가로 픽셀² + 세로 픽셀²) ÷ 대각선 인치로 계산합니다. Windows는 96 DPI를 기준으로 글자 크기를 잡기 때문에, 체감 PPI가 약 110 전후가 되도록 배율을 올리면 적당합니다. 27인치 QHD는 100%, 27인치 4K는 150%, 32인치 4K는 125%, 14인치 FHD+ 노트북은 150% 정도가 일반적이며, 이 시뮬레이터는 각 모니터의 PPI로 권장 배율을 자동 계산합니다.</div>
+      </details>
+      <details>
+        <summary>34인치 울트라와이드의 높이는 몇 인치 모니터와 같나요?</summary>
+        <div class="faq-a">34인치 21:9 울트라와이드(3440×1440)의 화면 크기는 약 79.4 × 34.0cm로, 27인치 16:9(약 59.8 × 33.6cm)와 높이가 사실상 같습니다. 폭은 약 1.33배 넓고 면적은 27인치의 약 1.34배로 31.3인치 16:9에 해당합니다. 49인치 32:9(5120×1440)는 약 119.8 × 33.7cm로 27인치 QHD 두 대를 베젤 없이 붙인 것과 같습니다.</div>
+      </details>
+      <details>
+        <summary>레티나(픽셀이 안 보이는) 최소 거리는 어떻게 계산하나요?</summary>
+        <div class="faq-a">표준 시력(20/20)에서 구분할 수 있는 최소 시야각은 약 1분(1/60°)입니다. 픽셀 피치 p(mm)가 1분의 각도를 이루는 거리는 d = p ÷ tan(1′) ≈ 3437.75 × p(mm)이고, p = 25.4 ÷ PPI이므로 d(cm) ≈ 8737 ÷ PPI가 됩니다. 예를 들어 PPI 163.2인 27인치 4K는 약 54cm보다 멀리서 보면 개별 픽셀을 구분하기 어렵습니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 쿠팡 파트너스 추천 영역: 승인 후 실제 상품 카드와 제휴 링크로 교체하세요 (현재는 미리보기 전용, 외부 링크 없음) -->
+  <aside class="ad-affiliate" aria-label="쿠팡 파트너스 추천 영역 예시">
+    <span class="flag">제휴 추천 영역 예시</span>
+    <h3>쿠팡 파트너스 추천 상품 자리</h3>
+    <p>수익화 단계에서 이 영역에 모니터·모니터암·USB-C/HDMI 케이블 추천 상품 카드를 넣을 수 있습니다. 쿠팡 파트너스 승인 후 제공되는 실제 링크로 교체하세요.</p>
+    <div class="aff-grid" aria-hidden="true">
+      <div class="aff-card">추천 상품 카드 1</div>
+      <div class="aff-card">추천 상품 카드 2</div>
+      <div class="aff-card">추천 상품 카드 3</div>
+    </div>
+  </aside>
+
+  <!-- 광고 영역: 하단 배너 — AdSense 승인 후 이 자리에 반응형 광고 코드를 붙여넣으세요 -->
+  <div class="ad-slot ad-bottom" role="note" aria-label="광고 자리 예시">
+    <b>광고 영역 · 하단 배너</b>
+    <span>Google AdSense 반응형 (푸터 위 가로형 자리)</span>
+  </div>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="./about.html">사이트 소개·문의</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./index.html#guide">모니터 가이드</a>
+    </nav>
+    <p>본 계산기는 입력한 수치를 바탕으로 한 참고용 시뮬레이터입니다. 실제 제품의 베젤·곡률·패널 특성·시력에 따라 체감이 다를 수 있으며, 표시된 값은 공개된 기하 공식으로 계산한 근사치입니다.</p>
+    <p>이 페이지에는 향후 Google AdSense 광고와 쿠팡 파트너스 등 제휴 링크가 포함될 수 있습니다. 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>
+    <p class="copy">© 2026 모니터 인치·PPI·거리 시뮬레이터</p>
+  </footer>
+</div>
+
+<noscript>
+  <div style="max-width:720px;margin:0 auto;padding:16px;color:var(--quiet);font-size:13px;">이 시뮬레이터는 JavaScript를 사용해 계산과 도면을 그립니다. 브라우저에서 JavaScript를 켜면 모든 기능이 작동합니다.</div>
+</noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   데이터 정의
+   ========================================================= */
+var ASPECTS = {
+  '16:9':[16,9],
+  '16:10':[16,10],
+  '21:9':[21,9],
+  '32:9':[32,9],
+  '3:2':[3,2],
+  '4:3':[4,3]
+};
+var RES_LIST = [
+  ['1920x1080','FHD · 1920×1080'],
+  ['2560x1440','QHD · 2560×1440'],
+  ['3840x2160','4K UHD · 3840×2160'],
+  ['5120x2880','5K · 5120×2880'],
+  ['3440x1440','UWQHD · 3440×1440'],
+  ['5120x1440','DQHD · 5120×1440'],
+  ['1920x1200','WUXGA · 1920×1200'],
+  ['2560x1600','WQXGA · 2560×1600'],
+  ['1366x768','HD+ · 1366×768'],
+  ['custom','직접 입력 (W × H)']
+];
+var RES_AR = {
+  '1920x1080':'16:9',
+  '2560x1440':'16:9',
+  '3840x2160':'16:9',
+  '5120x2880':'16:9',
+  '3440x1440':'21:9',
+  '5120x1440':'32:9',
+  '1920x1200':'16:10',
+  '2560x1600':'16:10',
+  '1366x768':'16:9'
+};
+var RES_SHORT = {
+  '1920x1080':'FHD',
+  '2560x1440':'QHD',
+  '3840x2160':'4K UHD',
+  '5120x2880':'5K',
+  '3440x1440':'UWQHD',
+  '5120x1440':'DQHD',
+  '1920x1200':'WUXGA',
+  '2560x1600':'WQXGA',
+  '1366x768':'HD+'
+};
+var PRESETS = [
+  {id:'24fhd',  label:'24″ FHD',     sub:'1920×1080',        diag:24, ar:'16:9',  rw:1920, rh:1080},
+  {id:'27fhd',  label:'27″ FHD',     sub:'1920×1080',        diag:27, ar:'16:9',  rw:1920, rh:1080},
+  {id:'27qhd',  label:'27″ QHD',     sub:'2560×1440',        diag:27, ar:'16:9',  rw:2560, rh:1440},
+  {id:'27uhd',  label:'27″ 4K',      sub:'3840×2160',        diag:27, ar:'16:9',  rw:3840, rh:2160},
+  {id:'32qhd',  label:'32″ QHD',     sub:'2560×1440',        diag:32, ar:'16:9',  rw:2560, rh:1440},
+  {id:'32uhd',  label:'32″ 4K',      sub:'3840×2160',        diag:32, ar:'16:9',  rw:3840, rh:2160},
+  {id:'34uw',   label:'34″ UWQHD',   sub:'3440×1440 · 21:9', diag:34, ar:'21:9',  rw:3440, rh:1440},
+  {id:'49dqhd', label:'49″ DQHD',    sub:'5120×1440 · 32:9', diag:49, ar:'32:9',  rw:5120, rh:1440},
+  {id:'16lap',  label:'16″ 노트북',  sub:'2560×1600 · 16:10',diag:16, ar:'16:10', rw:2560, rh:1600},
+  {id:'14lap',  label:'14″ 노트북',  sub:'1920×1200 · 16:10',diag:14, ar:'16:10', rw:1920, rh:1200}
+];
+var MAC_WIDTHS = [1280,1366,1440,1512,1536,1600,1680,1728,1920,2048,2304,2560,2880,3008,3200,3360,3456,3840,5120];
+
+var state = {
+  A:{diag:27, ar:'16:9', rw:2560, rh:1440, custom:false},
+  B:{diag:27, ar:'16:9', rw:3840, rh:2160, custom:false},
+  dist:70, deskW:140, deskD:70, mode:'overlay'
+};
+
+function $(id){ return document.getElementById(id); }
+function clamp(v,a,b){ return Math.min(b, Math.max(a, v)); }
+function fmt(n,d){ if(!isFinite(n)) return '–'; var fixed = Number(n).toFixed(d); var p = fixed.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p.join('.'); }
+function fmtDiag(d){ return Number.isInteger(d) ? String(d) : d.toFixed(1); }
+function shortRes(rw,rh){ return RES_SHORT[rw+'x'+rh] || (rw+'×'+rh); }
+function readKey(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function writeKey(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+/* =========================================================
+   상태 불러오기 / 저장
+   ========================================================= */
+function loadState(){
+  ['A','B'].forEach(function(L){
+    var raw = readKey('mc.mon'+L);
+    if(!raw) return;
+    try{
+      var o = JSON.parse(raw);
+      if(!o || typeof o !== 'object') return;
+      var diag = Number(o.diag), rw = Number(o.rw), rh = Number(o.rh), ar = String(o.ar);
+      if(Number.isFinite(diag) && diag>=10 && diag<=65 &&
+         ASPECTS[ar] &&
+         Number.isInteger(rw) && rw>=320 && rw<=15360 &&
+         Number.isInteger(rh) && rh>=200 && rh<=8640){
+        state[L] = {diag:diag, ar:ar, rw:rw, rh:rh, custom: !!o.custom};
+      }
+    }catch(e){}
+  });
+  var d = Number(readKey('mc.dist'));
+  if(Number.isFinite(d) && d>=30 && d<=120) state.dist = Math.round(d);
+  var w = Number(readKey('mc.deskW'));
+  if(Number.isFinite(w) && w>=100 && w<=200) state.deskW = Math.round(w);
+  var dp = Number(readKey('mc.deskD'));
+  if(Number.isFinite(dp) && dp>=50 && dp<=90) state.deskD = Math.round(dp);
+  var mode = readKey('mc.mode');
+  if(mode==='overlay' || mode==='side') state.mode = mode;
+}
+function saveMon(L){ writeKey('mc.mon'+L, JSON.stringify(state[L])); }
+
+/* =========================================================
+   계산
+   ========================================================= */
+function compute(m){
+  var pair = ASPECTS[m.ar] || ASPECTS['16:9'];
+  var aw = pair[0], ah = pair[1];
+  var diagIn = m.diag, diagCm = diagIn * 2.54;
+  var hyp = Math.sqrt(aw*aw + ah*ah);
+  var w = diagCm * aw / hyp;
+  var h = diagCm * ah / hyp;
+  var area = w * h;
+  var ppi = Math.sqrt(m.rw*m.rw + m.rh*m.rh) / diagIn;
+  var pitch = 25.4 / ppi;
+  var retina = 8737 / ppi;
+  var halfW = w / 2;
+  var near = halfW / Math.tan(25 * Math.PI / 180);   // HFOV 50°
+  var far  = halfW / Math.tan(17.5 * Math.PI / 180); // HFOV 35°
+  var scale = clamp(Math.round((ppi / 110) * 4) * 25, 100, 300);
+  var logW = m.rw * 100 / scale;
+  var logH = m.rh * 100 / scale;
+  var mac = macFor(m.rw, m.rh, ppi);
+  var emMm = (16 * scale / 100) / ppi * 25.4;
+  return {
+    diag:diagIn, diagCm:diagCm, w:w, h:h, area:area, ppi:ppi, pitch:pitch,
+    retina:retina, near:near, far:far, scale:scale, logW:logW, logH:logH,
+    mac:mac, emMm:emMm, rw:m.rw, rh:m.rh, ar:m.ar,
+    hfovAt:function(d){ return 2 * Math.atan((w/2) / d) * 180 / Math.PI; }
+  };
+}
+function macFor(rw, rh, ppi){
+  if(ppi < 115) return {mode:'1x', w:rw, h:rh};
+  var target = rw * 110 / ppi;
+  var best = MAC_WIDTHS[0];
+  for(var i=1;i<MAC_WIDTHS.length;i++){
+    if(Math.abs(MAC_WIDTHS[i]-target) < Math.abs(best-target)) best = MAC_WIDTHS[i];
+  }
+  var bestH = Math.round(best * rh / rw);
+  return {mode:'HiDPI', w:best, h:bestH};
+}
+function judge(c, d){
+  var hfov = c.hfovAt(d);
+  var ratio = d / c.retina;
+  var pxAngDeg = 2 * Math.atan((c.pitch/10/2) / d) * 180 / Math.PI;
+  var arcmin = pxAngDeg * 60;
+  var tone = 'neutral', text = '';
+  if(hfov > 70){ tone='danger'; text='너무 가까움 · 눈 피로 주의'; }
+  else if(ratio < 0.85){ tone='warn'; text='가까워서 픽셀 보일 수 있음'; }
+  else if(hfov < 24){ tone='warn'; text='너무 멂 · 글씨가 작게 보임'; }
+  else if(hfov >= 50){ tone='good'; text='몰입형 게이밍·영화 최적'; }
+  else if(hfov >= 30){ tone='good'; text='텍스트 작업 최적'; }
+  else { tone='neutral'; text='여유 있는 영상 감상 거리'; }
+  return {hfov:hfov, ratio:ratio, arcmin:arcmin, tone:tone, text:text};
+}
+
+/* =========================================================
+   UI 구성 & 이벤트
+   ========================================================= */
+function buildUI(){
+  var arHtml = Object.keys(ASPECTS).map(function(k){
+    var r = ASPECTS[k][0] / ASPECTS[k][1];
+    return '<option value="'+k+'">'+k+' ('+r.toFixed(2)+':1)</option>';
+  }).join('');
+  var resHtml = RES_LIST.map(function(o){
+    return '<option value="'+o[0]+'">'+o[1]+'</option>';
+  }).join('');
+  ['A','B'].forEach(function(L){
+    $('ar'+L).innerHTML = arHtml;
+    $('res'+L).innerHTML = resHtml;
+    $('presets'+L).innerHTML = PRESETS.map(function(p){
+      return '<button type="button" class="chip" data-side="'+L+'" data-id="'+p.id+'" aria-pressed="false">'+p.label+'<small>'+p.sub+'</small></button>';
+    }).join('');
+  });
+}
+
+function syncSliderFill(el){
+  var min = Number(el.min), max = Number(el.max), v = Number(el.value);
+  var pct = max > min ? ((v - min) / (max - min)) * 100 : 0;
+  el.style.setProperty('--pct', pct.toFixed(1) + '%');
+}
+
+function syncMonitor(L){
+  var m = state[L];
+  $('diag'+L).value = fmtDiag(m.diag);
+  $('diagRange'+L).value = m.diag;
+  $('ar'+L).value = m.ar;
+  var key = m.rw + 'x' + m.rh;
+  var hasOpt = RES_LIST.some(function(o){ return o[0] === key; });
+  var isCustom = m.custom || !hasOpt;
+  $('res'+L).value = isCustom ? 'custom' : key;
+  $('custom'+L).hidden = !isCustom;
+  $('rw'+L).value = m.rw;
+  $('rh'+L).value = m.rh;
+  syncSliderFill($('diagRange'+L));
+}
+
+function syncAllControls(){
+  ['A','B'].forEach(syncMonitor);
+  $('dist').value = state.dist;
+  $('distOut').textContent = state.dist + ' cm';
+  $('deskW').value = state.deskW;
+  $('deskWOut').textContent = state.deskW + ' cm';
+  $('deskD').value = state.deskD;
+  $('deskDOut').textContent = state.deskD + ' cm';
+  ['dist','deskW','deskD'].forEach(function(id){ syncSliderFill($(id)); });
+  document.querySelectorAll('.seg-btn').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-mode') === state.mode ? 'true' : 'false');
+  });
+}
+
+var pending = false;
+function schedule(){
+  if(pending) return;
+  pending = true;
+  requestAnimationFrame(function(){
+    pending = false;
+    refresh();
+  });
+}
+
+function bindEvents(){
+  ['A','B'].forEach(function(L){
+    var diagNum = $('diag'+L), diagRange = $('diagRange'+L);
+
+    diagNum.addEventListener('input', function(){
+      var v = parseFloat(diagNum.value);
+      if(Number.isFinite(v) && v>=10 && v<=65){
+        state[L].diag = v;
+        diagRange.value = v;
+        syncSliderFill(diagRange);
+        saveMon(L);
+        schedule();
+      }
+    });
+    diagNum.addEventListener('change', function(){
+      var v = parseFloat(diagNum.value);
+      if(!Number.isFinite(v)) v = state[L].diag;
+      v = Math.round(clamp(v,10,65) * 10) / 10;
+      state[L].diag = v;
+      saveMon(L);
+      syncMonitor(L);
+      schedule();
+    });
+    diagRange.addEventListener('input', function(){
+      var v = parseFloat(diagRange.value);
+      state[L].diag = v;
+      diagNum.value = fmtDiag(v);
+      syncSliderFill(diagRange);
+      saveMon(L);
+      schedule();
+    });
+    $('ar'+L).addEventListener('change', function(e){
+      state[L].ar = e.target.value;
+      saveMon(L);
+      schedule();
+    });
+    $('res'+L).addEventListener('change', function(e){
+      var v = e.target.value;
+      if(v === 'custom'){
+        state[L].custom = true;
+      } else {
+        var parts = v.split('x');
+        var rw = parseInt(parts[0],10), rh = parseInt(parts[1],10);
+        if(rw && rh){
+          state[L].rw = rw;
+          state[L].rh = rh;
+          state[L].custom = false;
+          if(RES_AR[v]) state[L].ar = RES_AR[v];
+        }
+      }
+      saveMon(L);
+      syncMonitor(L);
+      schedule();
+    });
+    $('rw'+L).addEventListener('input', function(){
+      var v = parseInt($('rw'+L).value,10);
+      if(Number.isFinite(v) && v>=320 && v<=15360){
+        state[L].rw = v;
+        state[L].custom = true;
+        saveMon(L);
+        schedule();
+      }
+    });
+    $('rh'+L).addEventListener('input', function(){
+      var v = parseInt($('rh'+L).value,10);
+      if(Number.isFinite(v) && v>=200 && v<=8640){
+        state[L].rh = v;
+        state[L].custom = true;
+        saveMon(L);
+        schedule();
+      }
+    });
+    ['rw','rh'].forEach(function(part){
+      $(part+L).addEventListener('change', function(){
+        var min = part==='rw' ? 320 : 200;
+        var max = part==='rw' ? 15360 : 8640;
+        var cur = part==='rw' ? state[L].rw : state[L].rh;
+        var v = parseInt($(part+L).value,10);
+        if(!Number.isFinite(v)) v = cur;
+        v = Math.round(clamp(v,min,max));
+        if(part==='rw') state[L].rw = v; else state[L].rh = v;
+        saveMon(L);
+        syncMonitor(L);
+        schedule();
+      });
+    });
+  });
+
+  document.addEventListener('click', function(e){
+    var chip = e.target.closest ? e.target.closest('.chip') : null;
+    if(!chip) return;
+    var L = chip.getAttribute('data-side');
+    var id = chip.getAttribute('data-id');
+    var p = null;
+    for(var i=0;i<PRESETS.length;i++){ if(PRESETS[i].id===id){ p = PRESETS[i]; break; } }
+    if(!p || !state[L]) return;
+    state[L] = {diag:p.diag, ar:p.ar, rw:p.rw, rh:p.rh, custom:false};
+    saveMon(L);
+    syncMonitor(L);
+    schedule();
+  });
+
+  document.querySelectorAll('.seg-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var mode = btn.getAttribute('data-mode');
+      if(mode!=='overlay' && mode!=='side') return;
+      state.mode = mode;
+      document.querySelectorAll('.seg-btn').forEach(function(b){
+        b.setAttribute('aria-pressed', b===btn ? 'true' : 'false');
+      });
+      writeKey('mc.mode', mode);
+      schedule();
+    });
+  });
+
+  $('dist').addEventListener('input', function(e){
+    state.dist = Math.round(Number(e.target.value));
+    $('distOut').textContent = state.dist + ' cm';
+    syncSliderFill(e.target);
+    writeKey('mc.dist', String(state.dist));
+    schedule();
+  });
+  $('deskW').addEventListener('input', function(e){
+    state.deskW = Math.round(Number(e.target.value));
+    $('deskWOut').textContent = state.deskW + ' cm';
+    syncSliderFill(e.target);
+    writeKey('mc.deskW', String(state.deskW));
+    schedule();
+  });
+  $('deskD').addEventListener('input', function(e){
+    state.deskD = Math.round(Number(e.target.value));
+    $('deskDOut').textContent = state.deskD + ' cm';
+    syncSliderFill(e.target);
+    writeKey('mc.deskD', String(state.deskD));
+    schedule();
+  });
+
+  $('adToggle').addEventListener('click', function(){
+    var on = document.body.classList.toggle('show-ads');
+    $('adToggle').setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('adToggle').textContent = on ? '광고 자리 숨기기' : '광고 자리 보기';
+    schedule();
+  });
+}
+
+/* =========================================================
+   텍스트 결과
+   ========================================================= */
+function signPct(x){
+  if(Math.abs(x) < 0.05) return '동일';
+  var a = Math.abs(x);
+  return (x > 0 ? '+' : '−') + a.toFixed(a < 10 ? 1 : 0) + '%';
+}
+function signNum(x, unit, digits){
+  if(Math.abs(x) < Math.pow(10, -digits)/2) return '동일';
+  return (x > 0 ? '+' : '−') + Math.abs(x).toFixed(digits) + unit;
+}
+function badgeHtml(c, j){
+  var html = '<span class="badge ' + j.tone + '">' + j.text + '</span>';
+  if(c.scale > 100){
+    var low = Math.max(100, c.scale - 25), high = Math.min(300, c.scale + 25);
+    html += '<span class="badge info">글씨가 작아 배율 ' + c.scale + '% 권장 (' + low + '~' + high + '%)</span>';
+  } else {
+    html += '<span class="badge info">배율 100%로 사용 가능</span>';
+  }
+  return html;
+}
+function buildSummary(a, b, ja, jb){
+  var sa = state.A, sb = state.B;
+  var labA = '<b class="txt-a">A(' + fmtDiag(sa.diag) + '″ ' + shortRes(sa.rw, sa.rh) + ')</b>';
+  var labB = '<b class="txt-b">B(' + fmtDiag(sb.diag) + '″ ' + shortRes(sb.rw, sb.rh) + ')</b>';
+  var areaDiff = (b.area - a.area) / a.area * 100;
+  var ppiDiff = (b.ppi - a.ppi) / a.ppi * 100;
+  var s = '';
+  if(Math.abs(areaDiff) < 0.05){
+    s += labB + '는 ' + labA + '와 화면 크기가 같고';
+  } else {
+    s += labB + '는 ' + labA + '보다 화면 면적이 ' + Math.abs(areaDiff).toFixed(0) + '% ' + (areaDiff > 0 ? '크고' : '작고');
+  }
+  if(Math.abs(ppiDiff) < 0.05) s += ', PPI도 같습니다. ';
+  else s += ', PPI는 ' + Math.abs(ppiDiff).toFixed(0) + '% ' + (ppiDiff > 0 ? '높습니다' : '낮습니다') + '. ';
+
+  var arcPhrase = function(arc){
+    if(arc <= 1.0) return '픽셀이 구분되지 않고';
+    if(arc <= 1.3) return '픽셀 경계가 미세하게 보이고';
+    return '픽셀 경계가 또렷하게 보이고';
+  };
+  s += '현재 ' + state.dist + 'cm 거리에서 A는 ' + arcPhrase(ja.arcmin) + ' (1픽셀 ≈ ' + ja.arcmin.toFixed(2) + '′), B는 ' + arcPhrase(jb.arcmin) + ' (1픽셀 ≈ ' + jb.arcmin.toFixed(2) + '′) 보입니다. ';
+  if(a.scale !== b.scale){
+    s += '글자 크기를 서로 비슷하게 맞추려면 Windows 배율을 A ' + a.scale + '%, B ' + b.scale + '%로 설정하세요.';
+  } else {
+    s += '두 모니터 모두 Windows 배율 ' + a.scale + '%가 기준입니다.';
+  }
+  return s;
+}
+
+function updateTexts(a, b, ja, jb){
+  var sa = state.A, sb = state.B;
+  var labA = fmtDiag(sa.diag) + '″ ' + shortRes(sa.rw, sa.rh);
+  var labB = fmtDiag(sb.diag) + '″ ' + shortRes(sb.rw, sb.rh);
+
+  $('sumA').textContent = fmtDiag(sa.diag) + '″ · ' + shortRes(sa.rw, sa.rh) + ' · ' + sa.ar;
+  $('sumB').textContent = fmtDiag(sb.diag) + '″ · ' + shortRes(sb.rw, sb.rh) + ' · ' + sb.ar;
+  $('covA').textContent = 'A ' + labA + ' · ' + fmt(a.w,1) + '×' + fmt(a.h,1) + ' cm · ' + fmt(a.ppi,1) + ' PPI';
+  $('covB').textContent = 'B ' + labB + ' · ' + fmt(b.w,1) + '×' + fmt(b.h,1) + ' cm · ' + fmt(b.ppi,1) + ' PPI';
+  $('heroTagA').textContent = '모니터 A · ' + labA;
+  $('heroTagB').textContent = '모니터 B · ' + labB;
+  $('ppiA').textContent = fmt(a.ppi,1);
+  $('ppiB').textContent = fmt(b.ppi,1);
+  $('pitchA').textContent = '도트 피치 ' + a.pitch.toFixed(3) + ' mm';
+  $('pitchB').textContent = '도트 피치 ' + b.pitch.toFixed(3) + ' mm';
+  $('badgeA').innerHTML = badgeHtml(a, ja);
+  $('badgeB').innerHTML = badgeHtml(b, jb);
+  $('distPill').textContent = '시청 거리 ' + state.dist + ' cm';
+  $('vizScalePill').textContent = state.mode === 'overlay' ? '겹쳐 보기 · 같은 축척' : '나란히 보기 · 같은 축척';
+  $('cmpNote').textContent = state.mode === 'overlay'
+    ? '두 모니터를 같은 바닥선에 맞춰 겹친 도면입니다. A는 파란 실선, B는 주황 점선이며 진한 영역이 두 화면의 공통 영역입니다. 모든 치수는 베젤을 제외한 패널 크기(cm) 기준입니다.'
+    : '두 모니터를 같은 축척으로 나란히 놓은 도면입니다. 모든 치수는 베젤을 제외한 패널 크기(cm) 기준입니다.';
+
+  var areaDiff = (b.area - a.area) / a.area * 100;
+  var ppiDiff = (b.ppi - a.ppi) / a.ppi * 100;
+  var pitchDiff = (b.pitch - a.pitch) / a.pitch * 100;
+  var retDiff = (b.retina - a.retina) / a.retina * 100;
+  var emDiff = (b.emMm - a.emMm) / a.emMm * 100;
+
+  var cell = function(main, unit){
+    return '<b>' + main + '</b>' + (unit ? '<span class="u">' + unit + '</span>' : '');
+  };
+  var diffCell = function(txt){
+    var same = (txt === '동일' || txt === '—');
+    return '<td class="diff' + (same ? ' same' : '') + '">' + txt + '</td>';
+  };
+  var rows = [
+    ['대각선', cell(fmtDiag(sa.diag) + '″', fmt(a.diagCm,1) + ' cm'), cell(fmtDiag(sb.diag) + '″', fmt(b.diagCm,1) + ' cm'), signNum(b.diagCm - a.diagCm, ' cm', 1)],
+    ['가로 × 세로', cell(fmt(a.w,1) + ' × ' + fmt(a.h,1), 'cm · ' + fmt(a.w*10,0) + '×' + fmt(a.h*10,0) + ' mm'), cell(fmt(b.w,1) + ' × ' + fmt(b.h,1), 'cm · ' + fmt(b.w*10,0) + '×' + fmt(b.h*10,0) + ' mm'), signPct((b.w - a.w) / a.w * 100)],
+    ['화면 면적', cell(fmt(a.area,0), 'cm²'), cell(fmt(b.area,0), 'cm²'), signPct(areaDiff)],
+    ['PPI (픽셀 밀도)', cell(fmt(a.ppi,1), 'px/in'), cell(fmt(b.ppi,1), 'px/in'), signPct(ppiDiff)],
+    ['도트 피치', cell(a.pitch.toFixed(3), 'mm'), cell(b.pitch.toFixed(3), 'mm'), signPct(pitchDiff)],
+    ['레티나 최소 거리', cell(fmt(a.retina,1), 'cm'), cell(fmt(b.retina,1), 'cm'), signPct(retDiff)],
+    ['권장 시청 거리', cell(Math.round(a.near) + '–' + Math.round(a.far), 'cm · HFOV 35–50°'), cell(Math.round(b.near) + '–' + Math.round(b.far), 'cm · HFOV 35–50°'), '—'],
+    ['현재 거리 시야각', cell(fmt(ja.hfov,1) + '°', 'HFOV'), cell(fmt(jb.hfov,1) + '°', 'HFOV'), signNum(jb.hfov - ja.hfov, '°', 1)],
+    ['Windows 권장 배율', cell(a.scale + '%', '논리 ' + Math.round(a.logW) + '×' + Math.round(a.logH)), cell(b.scale + '%', '논리 ' + Math.round(b.logW) + '×' + Math.round(b.logH)), '—'],
+    ['macOS 권장', cell(a.mac.mode === 'HiDPI' ? 'HiDPI 2x' : '1x 네이티브', '논리 ' + a.mac.w + '×' + a.mac.h), cell(b.mac.mode === 'HiDPI' ? 'HiDPI 2x' : '1x 네이티브', '논리 ' + b.mac.w + '×' + b.mac.h), '—'],
+    ['체감 글자 크기', cell(fmt(a.emMm,2), 'mm · 본문 16px'), cell(fmt(b.emMm,2), 'mm · 본문 16px'), signPct(emDiff)]
+  ];
+  var tbodyHtml = '';
+  for(var i=0;i<rows.length;i++){
+    tbodyHtml += '<tr><td>' + rows[i][0] + '</td><td>' + rows[i][1] + '</td><td>' + rows[i][2] + '</td>' + diffCell(rows[i][3]) + '</tr>';
+  }
+  $('tbody').innerHTML = tbodyHtml;
+  $('summaryText').innerHTML = buildSummary(a, b, ja, jb);
+
+  // crisp preview metadata + state
+  var crispMeta = function(c, diag){
+    return fmtDiag(diag) + '″ ' + shortRes(c.rw, c.rh) + ' · ' + fmt(c.ppi,1) + ' PPI · 배율 ' + c.scale + '%';
+  };
+  $('crispMetaA').textContent = crispMeta(a, sa.diag);
+  $('crispMetaB').textContent = crispMeta(b, sb.diag);
+  var setCrispState = function(L, j){
+    var el = $('crispState'+L);
+    var arc = j.arcmin;
+    var cls = '', txt = '';
+    if(arc <= 1.0){ cls='good'; txt = '1픽셀 ≈ ' + arc.toFixed(2) + '′ — 픽셀 구분 안 됨 (레티나 수준)'; }
+    else if(arc <= 1.3){ cls=''; txt = '1픽셀 ≈ ' + arc.toFixed(2) + '′ — 경계가 미세하게 보임'; }
+    else { cls='warn'; txt = '1픽셀 ≈ ' + arc.toFixed(2) + '′ — 픽셀 경계가 또렷하게 보임'; }
+    el.className = 'crisp-state ' + cls;
+    el.textContent = txt;
+  };
+  setCrispState('A', ja);
+  setCrispState('B', jb);
+
+  // desk stats
+  var deskStatsHtml = function(){
+    var dw = state.deskW;
+    var occ = function(w){
+      var p = w / dw * 100;
+      if(p > 100) return '<b class="txt-warn">' + Math.round(p) + '% (초과)</b>';
+      return Math.round(p) + '%';
+    };
+    var free = function(w){
+      var f = (dw - w) / 2;
+      if(f < 0) return '<b class="txt-warn">초과 ' + fmt(Math.abs(f),1) + ' cm</b>';
+      return fmt(f,1) + ' cm';
+    };
+    return '<div class="desk-stat"><span class="k">수평 시야각 HFOV</span><span class="v"><b class="txt-a">A ' + fmt(ja.hfov,1) + '°</b> · <b class="txt-b">B ' + fmt(jb.hfov,1) + '°</b></span></div>' +
+           '<div class="desk-stat"><span class="k">책상 가로 점유율</span><span class="v"><b class="txt-a">A ' + occ(a.w) + '</b> · <b class="txt-b">B ' + occ(b.w) + '</b></span></div>' +
+           '<div class="desk-stat"><span class="k">좌우 여유 (편측)</span><span class="v"><b class="txt-a">A ' + free(a.w) + '</b> · <b class="txt-b">B ' + free(b.w) + '</b></span></div>';
+  };
+  $('deskStats').innerHTML = deskStatsHtml();
+
+  // preset pressed + ratio hints
+  ['A','B'].forEach(function(L){
+    var m = state[L];
+    document.querySelectorAll('.chip[data-side="' + L + '"]').forEach(function(ch){
+      var id = ch.getAttribute('data-id');
+      var on = false;
+      for(var i=0;i<PRESETS.length;i++){
+        var p = PRESETS[i];
+        if(p.id===id && p.diag===m.diag && p.ar===m.ar && p.rw===m.rw && p.rh===m.rh){ on = true; break; }
+      }
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var hint = $('ratioHint'+L);
+    var key = m.rw + 'x' + m.rh;
+    var pair = ASPECTS[m.ar];
+    var arRatio = pair[0] / pair[1];
+    var resRatio = m.rw / m.rh;
+    var mismatch = false;
+    if(m.custom || !RES_AR[key]){
+      mismatch = Math.abs(resRatio - arRatio) / arRatio > 0.04;
+    } else {
+      mismatch = RES_AR[key] !== m.ar;
+    }
+    if(mismatch){
+      hint.hidden = false;
+      hint.textContent = '해상도 비율(' + resRatio.toFixed(2) + ':1)과 화면 비율 ' + m.ar + '(' + arRatio.toFixed(2) + ':1)이 다릅니다. PPI는 대각선 픽셀 수 기준으로 계산했습니다.';
+    } else {
+      hint.hidden = true;
+    }
+  });
+}
+
+/* =========================================================
+   크기 비교 SVG
+   ========================================================= */
+function renderCompare(a, b){
+  var wrap = $('cmpWrap');
+  var W = Math.floor(wrap.clientWidth);
+  if(!(W >= 80)) return;
+  var mode = state.mode;
+  var HL = 42, HR = 46, HT = 24, HB = (mode === 'overlay' ? 106 : 78);
+  var gapCm = 8;
+  var contentW = (mode === 'overlay') ? Math.max(a.w, b.w) : (a.w + gapCm + b.w);
+  var maxH = Math.max(a.h, b.h);
+  var availW = Math.max(100, W - HL - HR);
+  var scale = Math.min(availW / contentW, 8);
+  var drawW = contentW * scale;
+  var startX = HL + (availW - drawW) / 2;
+  var baseY = HT + maxH * scale;
+  var svgH = Math.ceil(baseY + HB);
+  var aw = a.w * scale, ah = a.h * scale, bw = b.w * scale, bh = b.h * scale;
+  var ax, bx;
+  if(mode === 'overlay'){
+    var cx = HL + availW / 2;
+    ax = cx - aw / 2;
+    bx = cx - bw / 2;
+  } else {
+    ax = startX;
+    bx = startX + (a.w + gapCm) * scale;
+  }
+  var ay = baseY - ah, by = baseY - bh;
+  var unionL = Math.min(ax, bx);
+  var unionR = Math.max(ax + aw, bx + bw);
+
+  function dimH(x1, x2, y, cls, lines){
+    var t = '<g class="' + cls + '">';
+    t += '<line class="dim-line" x1="' + (x1+7).toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x2-7).toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
+    t += '<polygon class="dim-head" points="' + x1.toFixed(1) + ',' + y.toFixed(1) + ' ' + (x1+9).toFixed(1) + ',' + (y-3.8).toFixed(1) + ' ' + (x1+9).toFixed(1) + ',' + (y+3.8).toFixed(1) + '"/>';
+    t += '<polygon class="dim-head" points="' + x2.toFixed(1) + ',' + y.toFixed(1) + ' ' + (x2-9).toFixed(1) + ',' + (y-3.8).toFixed(1) + ' ' + (x2-9).toFixed(1) + ',' + (y+3.8).toFixed(1) + '"/>';
+    t += '<line class="ext-line" x1="' + x1.toFixed(1) + '" y1="' + baseY.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + (y+5).toFixed(1) + '"/>';
+    t += '<line class="ext-line" x1="' + x2.toFixed(1) + '" y1="' + baseY.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + (y+5).toFixed(1) + '"/>';
+    var mx = (x1 + x2) / 2;
+    t += '<text class="dim-text" x="' + mx.toFixed(1) + '" y="' + (y+15).toFixed(1) + '" text-anchor="middle">' + lines[0] + '</text>';
+    t += '<text class="dim-text dim-text2" x="' + mx.toFixed(1) + '" y="' + (y+27).toFixed(1) + '" text-anchor="middle">' + lines[1] + '</text>';
+    return t + '</g>';
+  }
+  function dimV(x, yTop, yBot, extX, cls, lines, side){
+    var t = '<g class="' + cls + '">';
+    t += '<line class="dim-line" x1="' + x.toFixed(1) + '" y1="' + (yTop+7).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + (yBot-7).toFixed(1) + '"/>';
+    t += '<polygon class="dim-head" points="' + x.toFixed(1) + ',' + yTop.toFixed(1) + ' ' + (x-3.8).toFixed(1) + ',' + (yTop+9).toFixed(1) + ' ' + (x+3.8).toFixed(1) + ',' + (yTop+9).toFixed(1) + '"/>';
+    t += '<polygon class="dim-head" points="' + x.toFixed(1) + ',' + yBot.toFixed(1) + ' ' + (x-3.8).toFixed(1) + ',' + (yBot-9).toFixed(1) + ' ' + (x+3.8).toFixed(1) + ',' + (yBot-9).toFixed(1) + '"/>';
+    var endX = extX > x ? x + 5 : x - 5;
+    t += '<line class="ext-line" x1="' + extX.toFixed(1) + '" y1="' + yTop.toFixed(1) + '" x2="' + endX.toFixed(1) + '" y2="' + yTop.toFixed(1) + '"/>';
+    t += '<line class="ext-line" x1="' + extX.toFixed(1) + '" y1="' + yBot.toFixed(1) + '" x2="' + endX.toFixed(1) + '" y2="' + yBot.toFixed(1) + '"/>';
+    var my = (yTop + yBot) / 2;
+    // 세로 치수 라벨은 회전(-90°]해 두 줄로 나란히 둔다.
+    var tx1 = (side === 'left') ? x - 4 : x + 14;
+    var tx2 = (side === 'left') ? x - 15 : x + 25;
+    t += '<text class="dim-text" transform="translate(' + tx1.toFixed(1) + ',' + my.toFixed(1) + ') rotate(-90)" text-anchor="middle">' + lines[0] + '</text>';
+    t += '<text class="dim-text dim-text2" transform="translate(' + tx2.toFixed(1) + ',' + my.toFixed(1) + ') rotate(-90)" text-anchor="middle">' + lines[1] + '</text>';
+    return t + '</g>';
+  }
+
+  var s = [];
+  s.push('<svg viewBox="0 0 ' + W + ' ' + svgH + '" width="' + W + '" height="' + svgH + '" role="img" aria-label="모니터 A와 B의 실제 크기 비교 도면">');
+
+  // 몸체 (A 먼저, B 나중)
+  s.push('<rect class="rect-a" x="' + ax.toFixed(1) + '" y="' + ay.toFixed(1) + '" width="' + aw.toFixed(1) + '" height="' + ah.toFixed(1) + '" rx="3"/>');
+  s.push('<rect class="rect-b' + (mode === 'overlay' ? ' dash' : '') + '" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3"/>');
+  s.push('<text class="rect-label txt-a" x="' + (ax+9).toFixed(1) + '" y="' + (ay+19).toFixed(1) + '" text-anchor="start">A · ' + fmtDiag(state.A.diag) + '″</text>');
+  if(mode === 'overlay'){
+    s.push('<text class="rect-label txt-b" x="' + (bx+bw-9).toFixed(1) + '" y="' + (by+19).toFixed(1) + '" text-anchor="end">B · ' + fmtDiag(state.B.diag) + '″</text>');
+  } else {
+    s.push('<text class="rect-label txt-b" x="' + (bx+9).toFixed(1) + '" y="' + (by+19).toFixed(1) + '" text-anchor="start">B · ' + fmtDiag(state.B.diag) + '″</text>');
+  }
+
+  // 세로 치수
+  s.push(dimV(unionL - 12, ay, baseY, ax, 'g-a', [fmt(a.h,1) + ' cm', fmt(a.h/2.54,1) + ' in'], 'left'));
+  s.push(dimV(unionR + 12, by, baseY, bx + bw, 'g-b', [fmt(b.h,1) + ' cm', fmt(b.h/2.54,1) + ' in'], 'right'));
+
+  // 가로 치수
+  if(mode === 'overlay'){
+    s.push(dimH(ax, ax + aw, baseY + 20, 'g-a', [fmt(a.w,1) + ' cm', fmt(a.w/2.54,1) + ' in']));
+    s.push(dimH(bx, bx + bw, baseY + 54, 'g-b', [fmt(b.w,1) + ' cm', fmt(b.w/2.54,1) + ' in']));
+  } else {
+    s.push(dimH(ax, ax + aw, baseY + 20, 'g-a', [fmt(a.w,1) + ' cm', fmt(a.w/2.54,1) + ' in']));
+    s.push(dimH(bx, bx + bw, baseY + 20, 'g-b', [fmt(b.w,1) + ' cm', fmt(b.w/2.54,1) + ' in']));
+  }
+
+  // 10cm 축척 막대
+  var sbx = HL, sby = svgH - 10, sbLen = 10 * scale;
+  s.push('<g class="g-soft">' +
+    '<line class="scale-bar" x1="' + sbx + '" y1="' + sby + '" x2="' + (sbx + sbLen).toFixed(1) + '" y2="' + sby + '"/>' +
+    '<line class="scale-bar" x1="' + sbx + '" y1="' + (sby-4) + '" x2="' + sbx + '" y2="' + (sby+4) + '"/>' +
+    '<line class="scale-bar" x1="' + (sbx + sbLen).toFixed(1) + '" y1="' + (sby-4) + '" x2="' + (sbx + sbLen).toFixed(1) + '" y2="' + (sby+4) + '"/>' +
+    '<text class="scale-text" x="' + (sbx + sbLen + 6).toFixed(1) + '" y="' + (sby + 3.5).toFixed(1) + '">10 cm</text>' +
+    '</g>');
+
+  s.push('</svg>');
+  wrap.innerHTML = s.join('');
+}
+
+/* =========================================================
+   책상 평면도 SVG
+   ========================================================= */
+function renderDesk(a, b){
+  var wrap = $('deskWrap');
+  var W = Math.floor(wrap.clientWidth);
+  if(!(W >= 80)) return;
+  var dw = state.deskW, dd = state.deskD, d = state.dist;
+  var HL = 24, HR = 50, HT = 32, HB = 30;
+  var maxMon = Math.max(a.w, b.w);
+  var worldW = Math.max(dw, maxMon) * 1.02;
+  var availW = Math.max(100, W - HL - HR);
+  var scale = Math.min(availW / worldW, 4.5);
+  var deskWpx = dw * scale, deskDpx = dd * scale;
+  var deskX = HL + (availW - deskWpx) / 2;
+  var deskY = HT;
+  var cx = deskX + deskWpx / 2;
+  var screenY = deskY + 6 * scale;
+  var eyeY = screenY + d * scale;
+  var deskBottom = deskY + deskDpx;
+  var deskRight = deskX + deskWpx;
+  var svgH = Math.ceil(Math.max(deskBottom, eyeY + 18) + HB);
+  var awp = a.w * scale, bwp = b.w * scale;
+  var bY = screenY + 6;
+
+  var s = [];
+  s.push('<svg viewBox="0 0 ' + W + ' ' + svgH + '" width="' + W + '" height="' + svgH + '" role="img" aria-label="책상 위 모니터 점유율과 시야각 평면도">');
+
+  // 책상
+  s.push('<rect class="desk-rect" x="' + deskX.toFixed(1) + '" y="' + deskY.toFixed(1) + '" width="' + deskWpx.toFixed(1) + '" height="' + deskDpx.toFixed(1) + '" rx="10"/>');
+
+  // 시야 콘 (B 넓을 수 있으므로 먼저, A 나중)
+  s.push('<polygon class="cone-b" points="' + cx.toFixed(1) + ',' + eyeY.toFixed(1) + ' ' + (cx-bwp/2).toFixed(1) + ',' + bY.toFixed(1) + ' ' + (cx+bwp/2).toFixed(1) + ',' + bY.toFixed(1) + '"/>');
+  s.push('<polygon class="cone-a" points="' + cx.toFixed(1) + ',' + eyeY.toFixed(1) + ' ' + (cx-awp/2).toFixed(1) + ',' + screenY.toFixed(1) + ' ' + (cx+awp/2).toFixed(1) + ',' + screenY.toFixed(1) + '"/>');
+
+  // 화면 막대
+  s.push('<line class="bar-a" x1="' + (cx-awp/2).toFixed(1) + '" y1="' + screenY.toFixed(1) + '" x2="' + (cx+awp/2).toFixed(1) + '" y2="' + screenY.toFixed(1) + '"/>');
+  s.push('<line class="bar-b" x1="' + (cx-bwp/2).toFixed(1) + '" y1="' + bY.toFixed(1) + '" x2="' + (cx+bwp/2).toFixed(1) + '" y2="' + bY.toFixed(1) + '"/>');
+  s.push('<text class="bar-label txt-a" x="' + Math.max(deskX+2, cx-awp/2).toFixed(1) + '" y="' + (screenY-6).toFixed(1) + '" text-anchor="start">A</text>');
+  s.push('<text class="bar-label txt-b" x="' + Math.min(deskRight-2, cx+bwp/2).toFixed(1) + '" y="' + (bY+15).toFixed(1) + '" text-anchor="end">B</text>');
+
+  // 책상 가로 눈금 (위쪽)
+  s.push('<g class="g-soft">' +
+    '<line class="scale-bar" x1="' + deskX.toFixed(1) + '" y1="' + (deskY-9) + '" x2="' + deskRight.toFixed(1) + '" y2="' + (deskY-9) + '"/>' +
+    '<line class="scale-bar" x1="' + deskX.toFixed(1) + '" y1="' + (deskY-13) + '" x2="' + deskX.toFixed(1) + '" y2="' + (deskY-5) + '"/>' +
+    '<line class="scale-bar" x1="' + deskRight.toFixed(1) + '" y1="' + (deskY-13) + '" x2="' + deskRight.toFixed(1) + '" y2="' + (deskY-5) + '"/>' +
+    '<text class="scale-text" x="' + cx.toFixed(1) + '" y="' + (deskY-15) + '" text-anchor="middle">책상 가로 ' + dw + ' cm</text>' +
+    '</g>');
+
+  // 책상 깊이 눈금 (오른쪽)
+  var depthX = deskRight + 14;
+  var midY = (deskY + deskBottom) / 2;
+  s.push('<g class="g-soft">' +
+    '<line class="scale-bar" x1="' + depthX.toFixed(1) + '" y1="' + deskY.toFixed(1) + '" x2="' + depthX.toFixed(1) + '" y2="' + deskBottom.toFixed(1) + '"/>' +
+    '<line class="scale-bar" x1="' + (depthX-4) + '" y1="' + deskY.toFixed(1) + '" x2="' + (depthX+4) + '" y2="' + deskY.toFixed(1) + '"/>' +
+    '<line class="scale-bar" x1="' + (depthX-4) + '" y1="' + deskBottom.toFixed(1) + '" x2="' + (depthX+4) + '" y2="' + deskBottom.toFixed(1) + '"/>' +
+    '<text class="scale-text" x="' + (depthX+6).toFixed(1) + '" y="' + (midY-3).toFixed(1) + '">깊이</text>' +
+    '<text class="scale-text" x="' + (depthX+6).toFixed(1) + '" y="' + (midY+9).toFixed(1) + '">' + dd + ' cm</text>' +
+    '</g>');
+
+  // 시청 거리 점선 + 눈 위치
+  s.push('<line class="dist-line" x1="' + cx.toFixed(1) + '" y1="' + (screenY+8).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + (eyeY-7).toFixed(1) + '" stroke-dasharray="3 4"/>');
+  s.push('<text class="dim-text txt-soft" x="' + (cx+7).toFixed(1) + '" y="' + ((screenY+eyeY)/2+3).toFixed(1) + '" text-anchor="start" style="fill:var(--quiet)">시청 거리 ' + d + ' cm</text>');
+  s.push('<circle class="eye-dot" cx="' + cx.toFixed(1) + '" cy="' + eyeY.toFixed(1) + '" r="5.5"/>');
+  s.push('<circle class="eye-ring" cx="' + cx.toFixed(1) + '" cy="' + eyeY.toFixed(1) + '" r="2"/>');
+  s.push('<text class="desk-label" x="' + cx.toFixed(1) + '" y="' + (eyeY+21).toFixed(1) + '" text-anchor="middle">눈 위치</text>');
+
+  s.push('</svg>');
+  wrap.innerHTML = s.join('');
+}
+
+/* =========================================================
+   가독성 미리보기 (Canvas)
+   ========================================================= */
+var buffers = {A:null, B:null};
+var bufferKeys = {A:'', B:''};
+var BUF_W = 1200, BUF_H = 600;
+
+function getBuffer(side, c){
+  var key = c.rw + 'x' + c.rh + '|' + c.scale;
+  if(bufferKeys[side] === key && buffers[side]) return buffers[side];
+  var off = document.createElement('canvas');
+  off.width = BUF_W; off.height = BUF_H;
+  var ctx = off.getContext('2d');
+  if(!ctx) return null;
+  var base = 16 * (c.scale / 100);
+  var accent = (side === 'A') ? '#60a5fa' : '#fb923c';
+  ctx.fillStyle = '#0b1220';
+  ctx.fillRect(0, 0, BUF_W, BUF_H);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  var cx = BUF_W / 2, cy = BUF_H / 2;
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '700 ' + (base * 1.55).toFixed(1) + 'px Pretendard, "Noto Sans KR", system-ui, sans-serif';
+  ctx.fillText('한글 텍스트 선명도 0123456789', cx, cy - base * 1.25);
+
+  ctx.fillStyle = '#dbe4f0';
+  ctx.font = '500 ' + base.toFixed(1) + 'px Pretendard, "Noto Sans KR", system-ui, sans-serif';
+  ctx.fillText('PPI와 거리별 글씨 크기 · 픽셀 경계 비교', cx, cy + base * 0.1);
+  ctx.fillText('The quick brown fox jumps over the lazy dog.', cx, cy + base * 1.35);
+
+  ctx.fillStyle = accent;
+  ctx.font = '600 ' + (base * 0.92).toFixed(1) + 'px "JetBrains Mono", "D2Coding", monospace';
+  ctx.fillText('const ppi = Math.hypot(w, h) / inch;', cx, cy + base * 2.55);
+
+  buffers[side] = off;
+  bufferKeys[side] = key;
+  return off;
+}
+
+function drawCrispPanel(side, c){
+  var canvas = $('crisp'+side);
+  var rect = canvas.getBoundingClientRect();
+  var cssW = rect.width;
+  if(!(cssW >= 40)) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  var W = Math.max(120, Math.round(rect.width * dpr));
+  var H = Math.max(60, Math.round(rect.height * dpr));
+  if(canvas.width !== W || canvas.height !== H){ canvas.width = W; canvas.height = H; }
+  var ctx = canvas.getContext('2d');
+  if(!ctx) return;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.fillStyle = '#0b1220';
+  ctx.fillRect(0, 0, W, H);
+
+  var off = getBuffer(side, c);
+  if(!off) return;
+
+  var pxAngDeg = 2 * Math.atan((c.pitch/10/2) / state.dist) * 180 / Math.PI;
+  var windowDeg = 4;
+  var cropW = Math.min(windowDeg / pxAngDeg, BUF_W);
+  var cropH = cropW * (H / W);
+  if(cropH > BUF_H){ cropH = BUF_H; cropW = cropH * (W / H); }
+  var sx = (BUF_W - cropW) / 2;
+  var sy = (BUF_H - cropH) / 2;
+  // 1픽셀이 1분(시력 한계)보다 작게 보이면 매끄럽게(보간), 그보다 크게 보이면 픽셀 블록이 드러나게 그린다.
+  var arcmin = pxAngDeg * 60;
+  ctx.imageSmoothingEnabled = (cropW > W) || (arcmin <= 1.0);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(off, sx, sy, cropW, cropH, 0, 0, W, H);
+}
+
+/* =========================================================
+   전체 갱신
+   ========================================================= */
+function refresh(){
+  var a = compute(state.A), b = compute(state.B);
+  var ja = judge(a, state.dist), jb = judge(b, state.dist);
+  updateTexts(a, b, ja, jb);
+  renderCompare(a, b);
+  renderDesk(a, b);
+  drawCrispPanel('A', a);
+  drawCrispPanel('B', b);
+}
+
+/* =========================================================
+   레이아웃 (data-wide) & 리사이즈
+   ========================================================= */
+function setupLayoutWatchers(){
+  var mq = window.matchMedia('(min-width: 920px)');
+  var applyWide = function(){
+    if(mq.matches) document.documentElement.setAttribute('data-wide','');
+    else document.documentElement.removeAttribute('data-wide');
+    schedule();
+  };
+  if(mq.addEventListener) mq.addEventListener('change', applyWide);
+  else if(mq.addListener) mq.addListener(applyWide);
+  applyWide();
+
+  if(typeof ResizeObserver !== 'undefined'){
+    var cache = new WeakMap();
+    var ro = new ResizeObserver(function(entries){
+      var changed = false;
+      for(var i=0;i<entries.length;i++){
+        var el = entries[i].target;
+        var w = Math.round(entries[i].contentRect.width);
+        if(cache.get(el) !== w){ cache.set(el, w); changed = true; }
+      }
+      if(changed) schedule();
+    });
+    ['cmpWrap','deskWrap','crispA','crispB'].forEach(function(id){
+      var el = $(id);
+      if(el){ cache.set(el, Math.round(el.getBoundingClientRect().width)); ro.observe(el); }
+    });
+  } else {
+    window.addEventListener('resize', schedule);
+    window.addEventListener('orientationchange', schedule);
+  }
+}
+
+/* =========================================================
+   시작
+   ========================================================= */
+loadState();
+buildUI();
+syncAllControls();
+bindEvents();
+setupLayoutWatchers();
+refresh();
+})();
+</script>
+</body>
+</html>

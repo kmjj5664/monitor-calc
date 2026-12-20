@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>페이지를 찾을 수 없습니다 (404) | 모니터 인치·PPI·책상 거리 시뮬레이터</title>
+<meta name="description" content="요청하신 페이지를 찾을 수 없습니다. 모니터 인치·PPI·책상 거리 시뮬레이터 첫 화면으로 돌아가세요.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='52' height='34' rx='5' fill='%23ffffff' stroke='%232563eb' stroke-width='4'/%3E%3Crect x='14' y='18' width='20' height='18' rx='2' fill='%232563eb'/%3E%3Crect x='36' y='18' width='14' height='18' rx='2' fill='%23f97316'/%3E%3Cpath d='M22 54h20M32 44v10' stroke='%23111214' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ground:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6;
+  --text:#111214; --quiet:#5E6470; --faint:#8B919C; --line:rgba(17,18,20,.09);
+  --a:#2563eb; --a-ink:#1d4ed8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114; --card:#1B1D22; --fill:rgba(255,255,255,.07);
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#868C97; --line:rgba(255,255,255,.10);
+    --a:#60a5fa; --a-ink:#93c5fd;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--ground);color:var(--text);font-family:Pretendard,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:15px;line-height:1.65;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:break-word;}
+a{color:var(--a-ink);}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding:24px 14px calc(38px + env(safe-area-inset-bottom));flex:1;display:flex;flex-direction:column;justify-content:center;}
+.card{background:var(--card);border-radius:20px;padding:28px 22px;text-align:center;}
+.code{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:12.5px;font-weight:800;letter-spacing:.04em;margin-bottom:12px;}
+h1{margin:0 0 8px;font-size:clamp(21px,5.4vw,27px);line-height:1.25;letter-spacing:-.025em;font-weight:800;text-wrap:balance;}
+p{margin:0 0 10px;color:var(--quiet);font-size:13.5px;}
+.path{display:inline-block;max-width:100%;margin:2px 0 14px;padding:3px 10px;border-radius:8px;background:var(--fill);color:var(--faint);font-family:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;overflow-wrap:anywhere;}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--a);color:#ffffff;font-size:14px;font-weight:800;text-decoration:none;}
+.btn.ghost{background:var(--fill);color:var(--text);}
+@media (prefers-color-scheme: dark){ .btn{color:#111214;} }
+.site-footer{text-align:center;padding:16px 2px 4px;color:var(--faint);font-size:11.5px;line-height:1.65;}
+.site-footer a{color:var(--quiet);text-decoration:none;border-bottom:1px solid var(--line);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="card">
+    <div class="code">404 · PAGE NOT FOUND</div>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>주소가 바뀌었거나, 삭제된 페이지일 수 있습니다.</p>
+    <p id="missingWrap" hidden><span class="path" id="missingPath"></span></p>
+    <p>아래 버튼으로 모니터 인치·PPI·책상 거리 시뮬레이터 첫 화면으로 돌아가세요.</p>
+    <div class="actions">
+      <a class="btn" href="./index.html">시뮬레이터로 돌아가기</a>
+      <a class="btn ghost" href="./about.html">사이트 소개·문의</a>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p><a href="./index.html">시뮬레이터</a> · <a href="./about.html">사이트 소개·문의</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="./terms.html">이용약관</a></p>
+    <p>© 2026 모니터 인치·PPI·거리 시뮬레이터</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var wrapEl = document.getElementById('missingWrap');
+  var pathEl = document.getElementById('missingPath');
+  if(!wrapEl || !pathEl) return;
+  var p = '';
+  try { p = decodeURI(location.pathname || ''); } catch(e) { p = location.pathname || ''; }
+  if(p){ pathEl.textContent = p; wrapEl.hidden = false; }
+})();
+</script>
+</body>
+</html>
