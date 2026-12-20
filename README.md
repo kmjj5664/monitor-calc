@@ -36,7 +36,7 @@
 ## ✅ 체크리스트
 
 ### 1) 배포 전 공통 (필수)
-- [ ] **문의 이메일 교체:** `about.html`, `privacy.html`, `terms.html`의 `이메일 문의 주소 입력 예정 (예: contact@yourdomain.com)` 문구를 실제 운영자 이메일 주소로 바꾸고, `mailto:` 링크로 연결합니다. (개인 Gmail 주소를 그대로 공개해도 되는지 먼저 결정 — 원치 않으면 도메인 이메일 별칭이나 별도 문의용 주소를 사용)
+- [x] **문의 이메일 교체:** `about.html`, `privacy.html`, `terms.html`의 문의 이메일을 `gimm96573@gmail.com`으로 바꾸고 `mailto:` 링크로 연결했습니다. (운영자 승인 후 공개)
 - [ ] **대표 이미지(선택):** 1200×630 PNG를 준비했다면 `index.html`의 `og:image` 주석 자리에 추가합니다.
 
 ### 2) 커스텀 도메인을 연결하는 경우
@@ -63,7 +63,7 @@
 
 ### 5) Google AdSense 신청 (승인 전)
 - [ ] 사이트가 HTTPS로 정상 배포되고, `about.html`·`privacy.html`·`terms.html`이 모두 열리는지 확인
-- [ ] 문의 이메일이 실제 주소로 교체되었는지 확인 (AdSense 심사 시 필수 요소)
+- [x] 문의 이메일이 실제 주소(`gimm96573@gmail.com`)로 교체되었는지 확인 (AdSense 심사 시 필수 요소)
 - [ ] `ads.txt`는 승인 전까지 주석 상태 그대로 둡니다. (승인 후 게시자 ID 입력)
 - [ ] AdSense > **사이트**에 도메인 추가 → 소유권 확인(ads.txt 또는 메타 태그/스크립트) → **검토 요청**
 
